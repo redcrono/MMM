@@ -1,129 +1,70 @@
 ---
-title: "3년 만기 ISA 계좌 잔액 연금저축·IRP 전환 가이드: 전환액 10%(최대 300만원) 추가 세액공제 & 13월의 월급 198만원 환급 비결 (최신)"
-description: "의무가입기간 3년이 만료된 중개형 ISA 계좌를 무작정 해지하지 않고 연금저축펀드나 IRP로 전환해야 하는 이유. 전환 금액의 10%(최대 300만 원) 추가 세액공제를 더해 연간 세액공제 한도를 1,200만 원까지 확대하고 연말정산 최대 198만 원을 환급받는 실전 테크닉."
+title: "ISA 만기 자금을 연금저축·IRP로 옮길 때의 60일 기한과 세액공제 계산"
+description: "ISA 전환액의 10%로 늘어나는 공제 한도와 실제 소득세 공제액을 구분합니다. 기존 연금 납입액과 연말·연초 분할 이체가 계산에 미치는 영향을 예시로 살펴봅니다."
 pubDate: 2026-10-01
+updatedDate: 2026-12-15
 category: "tax"
 categoryName: "절세·세무 실무"
-tags: ["ISA연금전환", "ISA만기해지", "연금저축세액공제", "IRP추가공제", "연말정산198만원환급", "조특법91조의18", "절세포트폴리오"]
+tags: ["ISA만기", "연금저축", "IRP", "연금계좌세액공제", "ISA연금전환"]
 author: "메가머니모멘텀 세무 리서치팀"
 featured: true
-readingTime: "9분"
+readingTime: "3분"
 heroImage: "/images/isa_pension_transfer_2026_hero.jpg"
 officialSources:
-  - name: "국세청 연금계좌 세액공제 지침 (조세특례제한법 제86조의4)"
-    url: "https://www.nts.go.kr"
-  - name: "금융위원회 개인종합자산관리계좌(ISA) 활성화 방안"
-    url: "https://www.fsc.go.kr"
+  - name: "소득세법 제59조의3 연금계좌세액공제"
+    url: "https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&joLnkStr=%EB%B2%95+%EC%A0%9C59%EC%A1%B0%EC%9D%983&joNo=005903000&lsClsCd=OL&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=10&ordinNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95"
+  - name: "소득세법 시행령 제118조의2 제3항 만료 후 납입 기한"
+    url: "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1028334881"
+  - name: "조세특례제한법 제91조의18 제11항 ISA 만기 간주"
+    url: "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024359131"
+  - name: "소득세법 시행령 제40조의2 연금계좌 납입 범위"
+    url: "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1023690305"
+  - name: "국세청 연금계좌 공제 한도와 공제율"
+    url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6608"
+  - name: "소득세법 제61조 산출세액을 초과한 공제액의 처리"
+    url: "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032948865"
 ---
 
-import InfographicCard from '../../components/InfographicCard.astro';
-import StepFlow from '../../components/StepFlow.astro';
+ISA 만기 자금 중 3,000만 원을 연금계좌에 옮기면 **세액공제를 계산할 때 쓸 수 있는 납입액 한도**가 300만 원 늘어납니다. 소득세가 얼마나 줄어드는지 알려면 이 금액에 본인의 공제율을 곱하고, 올해 이미 낸 연금과 공제할 세금이 얼마나 남았는지도 살펴봐야 합니다.
 
-중개형 ISA(개인종합자산관리계좌)의 의무 가입 기간 3년이 도래했을 때, 단순히 계좌를 해지해서 현금으로 인출하면 **일생일대의 절세 보너스 기회를 허공에 날리게 됩니다.** 조세특례제한법은 ISA 만기 자금을 해지일로부터 **60일 이내에 연금저축 또는 개인형 IRP 계좌로 이체(전환)할 경우, 이체 금액의 10%(최대 300만 원)에 대해 추가 세액공제 혜택**을 부여하기 때문입니다.
+## 만기일과 연금계좌 입금일을 따로 적어 두세요
 
-기존 연금계좌 연간 세액공제 한도(900만 원)와 합산하면 당해 연도에 **최대 1,200만 원까지 세액공제 대상 금액이 확대되어 최대 198만 원의 현금을 연말정산에서 환급**받을 수 있는 'ISA 만기 연금 전환 완벽 공식'을 정리해 드립니다.
+**만기일**은 이체 기한을 정합니다. [소득세법 시행령 제118조의2](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1028334881)에 따라 ISA 계약기간이 만료된 날부터 **60일 이내**에 만기 잔액의 전부 또는 일부를 연금저축이나 개인형 퇴직연금(IRP) 등 연금계좌에 납입해야 합니다. 신청만 해 둔 상태라면 입금 완료일을 확인하세요.
 
-<div class="smart-brief-box">
-  <div class="smart-brief-header">
-    <span class="smart-brief-badge">💡 3분 스마트 브리프</span>
-    <span class="smart-brief-time">ISA 만기 연금 전환 핵심 공식</span>
-  </div>
-  <div class="smart-brief-content">
-    <p><strong>📌 4대 핵심 포인트:</strong></p>
-    <ul>
-      <li><strong>추가 세액공제 한도:</strong> ISA 만기 해지 자금을 연금계좌로 이체 시, 이체 금액의 10%(최대 300만 원 한도)를 기존 연금 공제 한도(900만 원)에 추가로 더해 총 1,200만 원까지 공제.</li>
-      <li><strong>최적 이체 금액은 '3,000만 원':</strong> 추가 공제 한도가 300만 원(이체액의 10%)이므로, 정확히 3,000만 원을 연금계좌로 전환할 때 세액공제 가성비가 극대화됩니다.</li>
-      <li><strong>60일 데드라인 엄수:</strong> ISA 계좌 해지일로부터 반드시 60일 이내에 연금저축 또는 IRP 계좌로 입금(전환 신청)이 완료되어야 세법상 혜택을 인정받습니다.</li>
-      <li><strong>3년 주기 풍차돌리기:</strong> 만기 전환 후 즉시 신규 ISA 계좌를 재개설하면 비과세 한도(일반형 200만/서민형 400만~개편안 최대 500만/1,000만)가 새롭게 리셋됩니다.</li>
-    </ul>
-  </div>
-</div>
+계약서상 만기가 더 길어도 [조세특례제한법 제91조의18 제11항](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024359131)에 별도 규정이 있습니다. 최초 계약일부터 3년이 되는 날 이후에 잔액의 전부 또는 일부를 법에서 정한 방식으로 연금계좌에 납입하면 계약기간이 만료된 것으로 봅니다. 3년이 지난 날짜와 금융회사가 처리하는 전환 일정을 구분해 두세요.
 
----
+**입금일**은 공제받는 연도를 정합니다. 예를 들어 2026년 12월 만기 자금을 기한 안에 2027년 1월에 납입했다면 2027년 납입액으로 계산합니다.
 
-## 1. 일반 연금 납입 vs ISA 만기 전환 결합 시 연말정산 환급액 비교
+## 납입할 수 있는 금액과 공제받는 금액
 
-기존에 연금저축(600만 원)과 IRP(300만 원)로 900만 원 한도를 채우던 근로자가 ISA 만기 자금 3,000만 원을 추가 이체했을 때 발생하는 실제 현금 환급액 차이입니다:
+| 구분 | 적용 기준 |
+| --- | --- |
+| 연금계좌 납입 한도 | 일반 납입분은 연 1,800만 원, 적격 ISA 전환금은 만기 잔액 범위에서 별도 합산 |
+| 기본 세액공제 대상 납입액 | 연금저축 연 600만 원까지, IRP 등 퇴직연금계좌와 합해 연 900만 원까지 |
+| ISA 전환으로 늘어나는 한도 | 전환액의 10%와 300만 원 중 작은 금액 |
 
-<InfographicCard title="ISA 만기 자금 3,000만 원 연금 전환 시 세액공제 시뮬레이션" type="primary" subtitle="조세특례제한법 제91조의18 및 소득세법 시행령 기준">
-  <div style="overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
-      <thead>
-        <tr style="background: var(--primary-light);">
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">소득 구간 구분</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center;">기본 연금(900만) 환급액</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center;">ISA 전환 추가분(300만)</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center; color: #10b981;">당해 총 환급액 (1,200만 공제)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">총급여 5,500만 원 이하 (16.5%)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center;">1,485,000원</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center; font-weight: 700; color: #3b82f6;">+495,000원</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center; font-weight: 800; color: #10b981; font-size: 1.1rem;">1,980,000원</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">총급여 5,500만 원 초과 (13.2%)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center;">1,188,000원</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center; font-weight: 700; color: #3b82f6;">+396,000원</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: center; font-weight: 800; color: #10b981; font-size: 1.1rem;">1,584,000원</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</InfographicCard>
+[연금계좌 납입 범위](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1023690305)와 [세액공제 산식](https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&joLnkStr=%EB%B2%95+%EC%A0%9C59%EC%A1%B0%EC%9D%983&joNo=005903000&lsClsCd=OL&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=10&ordinNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95)은 서로 다릅니다. 기본 한도를 계산할 때는 본인이 낸 돈을 모으되, 과세가 이연된 퇴직금이나 연금계좌 간 계약 이전액은 빼세요. [연금저축과 IRP 납입 내역 점검법](/blog/2026-irp-pension-savings-9m-year-end-checklist)을 참고하면 계좌별로 정리할 수 있습니다.
 
----
+## 이미 900만 원을 낸 사람의 전환 전후 비교
 
-## 2. 왜 3,000만 원만 이체하거나 세액공제 미적용 원금을 활용해야 할까?
+근로소득만 있고 총급여가 5,000만 원인 사람이 연금저축에 600만 원, IRP에 300만 원을 직접 냈다고 가정합니다. 공제를 적용할 소득세가 충분하고 같은 해에 ISA 만기 자금 3,000만 원을 IRP로 옮깁니다. 계산은 **지방소득세를 제외한 소득세** 기준입니다.
 
-ISA 만기 자금이 예를 들어 6,000만 원이라고 할 때, 6,000만 원 전액을 연금저축에 넣는 것과 3,000만 원만 넣는 것에는 중대한 세무적 차이가 존재합니다:
+1. 전환 전 공제액은 (600만 원 + 300만 원) × 15% = **135만 원**입니다.
+2. 추가 한도는 3,000만 원 × 10% = **300만 원**입니다.
+3. 전환 후 공제액은 (900만 원 + 300만 원) × 15% = **180만 원**입니다.
+4. 전환으로 늘어난 공제액은 180만 원 − 135만 원 = **45만 원**입니다.
 
-1. **세액공제 받은 금액(최대 300만 원)은 55세까지 묶입니다:**
-   * 이체 금액의 10% 중 세액공제를 실제로 받은 300만 원은 향후 연금 수령 시 연금소득세(3.3~5.5%) 과세 대상이 되며, 중도 인출 시 기타소득세(16.5%)가 부과됩니다.
-2. **나머지 90% 원금(2,700만 원 이상)은 '비과세 자유 인출금'이 됩니다!**
-   *これが ISA 연금 전환의 진짜 숨은 치트키입니다. 3,000만 원을 연금저축펀드로 전환하면 300만 원은 세액공제를 받지만, **나머지 2,700만 원은 '세액공제를 받지 않은 납입 원금'으로 분류**됩니다.
-   * 즉, 연금저축 계좌 안에서 미국 S&P500이나 나스닥100 ETF로 굴리면서 배당소득세(15.4%)를 전액 과세이연 받다가, **언제든 급전이 필요할 때 2,700만 원 원금 범위 내에서는 세금 0원으로 중도 인출**할 수 있습니다! 또한 연간 총 납입 한도(1,800만 원) 제한을 받지 않고 연금 계좌의 원금 덩치를 단숨에 키울 수 있습니다.
+[국세청 공제율 표](https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6608)와 소득세법에 따르면 근로소득만 있으면 총급여 5,500만 원 이하, 그 외에는 종합소득과세표준에 합산하는 종합소득금액 4,500만 원 이하일 때 15%입니다. 해당 기준을 초과하면 12%이므로 같은 추가 한도에 대한 공제액은 300만 원 × 12% = **36만 원**입니다.
 
----
+[소득세법 제61조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032948865)에 따라 연금계좌 세액공제 등에는 산출세액 한도가 적용됩니다. 위 사례에서 추가로 줄일 수 있는 소득세가 20만 원만 남았다면 45만 원 중 20만 원까지만 세금이 줄어듭니다. 실제 환급액은 다른 공제까지 반영한 결정세액과 이미 낸 세금의 차이에 달려 있습니다.
 
-## 3. 실수 없는 ISA 만기 연금 전환 4단계 실전 절차
+반대로 기본 한도를 덜 채웠다면 ISA 전환금 중 일부가 기본 한도에도 들어갈 수 있습니다. 따라서 추가 한도만으로 전환 전후의 차이를 계산하기 전에 올해 본인 납입액부터 합산하세요.
 
-일반 계좌이체처럼 보내면 금융사에서 '만기 전환금'으로 인식하지 못해 세액공제가 누락될 수 있습니다. 반드시 아래 절차를 따르십시오:
+## 연말과 연초로 나눠 보내면 한도가 두 번 생길까?
 
-<StepFlow steps={[
-  {
-    step: "01",
-    title: "ISA 계좌 내 보유 주식·ETF 전량 매도 및 결제 완료(T+2)",
-    desc: "현물(주식/ETF) 상태로는 연금계좌 이체가 불가능합니다. 만기 해지 전 보유 종목을 모두 매도하고 영업일 기준 2일 뒤 현금 결제가 완료될 때까지 기다립니다."
-  },
-  {
-    step: "02",
-    title: "수령받을 연금저축펀드(또는 IRP) 계좌번호 사전 확보",
-    desc: "타 금융사 연금계좌로도 이전이 가능하지만, 동일 증권사 내 연금저축펀드로 전환하면 절차가 10배 빠르고 당일 처리가 가능합니다."
-  },
-  {
-    step: "03",
-    title: "ISA 만기 해지 후 60일 이내 '연금계좌 만기전환 입금' 신청",
-    desc: "증권사 앱(MTS)의 'ISA 만기 해지자금 연금전환' 전용 메뉴를 이용하거나 고객센터를 통해 '만기 전환금 입금'으로 분류 코드가 찍히도록 이체합니다."
-  },
-  {
-    step: "04",
-    title: "신규 ISA 계좌 즉시 재개설 (3년 주기 비과세 리셋)",
-    desc: "기존 ISA 해지가 완료된 직후 새로운 중개형 ISA 계좌를 개설하여 향후 3년간의 비과세 한도와 손익통산 혜택을 즉시 다시 시작합니다."
-  }
-]} />
+같은 ISA 만기 잔액 4,000만 원을 60일 기한 안에 12월과 이듬해 1월에 각각 2,000만 원씩 옮겼다고 가정합니다. 두 해 모두 기본 한도는 다른 납입액으로 채웠습니다.
 
----
+- 12월에는 2,000만 원 × 10% = 200만 원을 추가 한도로 적용합니다.
+- 1월에는 전환액의 10%가 200만 원이어도, 직전 해에 적용한 금액을 뺀 **300만 원 − 200만 원 = 100만 원**까지만 더할 수 있습니다.
 
-## 4. 자주 묻는 질문 (FAQ)
-
-**Q1. 3년 의무 가입 기간이 지났는데 바로 해지하지 않고 4년, 5년째 유지해도 되나요?**  
-A. 유지해도 무방하지만, 비과세 한도(서민형 400만 원 등)는 '계좌당' 부여되므로 이미 비과세 한도만큼 수익이 찼다면 즉시 만기 해지 후 연금으로 전환하고 새 ISA를 파서 비과세 한도를 리셋하는 것이 세금 측면에서 훨씬 유리합니다.
-
-**Q2. 만기 자금을 연금저축과 IRP 중 어디로 보내는 게 유리한가요?**  
-A. 무조건 **'연금저축펀드'**로 보내는 것이 유리합니다. IRP는 안전자산 30% 의무 편입 규제가 있고 세액공제 받지 않은 원금만 부분 인출하는 것이 불가능(법정 사유 외 중도인출 금지)하지만, 연금저축펀드는 주식형 ETF 100% 투자가 가능하고 비공제 원금의 자유로운 중도 인출이 허용되기 때문입니다.
-
-**Q3. 올해 이미 연금저축에 1,800만 원 한도를 꽉 채워 입금했는데 ISA 만기 전환이 추가로 되나요?**  
-A. 네, 가능합니다! 세법상 ISA 만기 해지 자금의 연금계좌 전환 금액은 연간 연금계좌 납입 한도(1,800만 원)와 별도로 인정되므로 한도 초과 없이 전액 입금할 수 있습니다.
+이처럼 추가 한도를 채운 뒤에는 더 옮겨도 그 한도는 늘어나지 않습니다. 곧 쓸 돈은 먼저 따로 두고, [ISA·연금저축·IRP의 인출 조건](/blog/2026-isa-vs-pension-vs-irp-tax-saving-portfolio-comparison)을 비교해 전환할 금액을 정하세요.
