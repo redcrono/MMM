@@ -1,5 +1,6 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ArticleHeroBanner from '../components/ArticleHeroBanner.astro';
@@ -35,7 +36,7 @@ const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'ko-KR', {
 const badgeClass = `badge-${category}`;
 
 // Fetch Related Posts (Same language + Same category prioritized)
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedPosts();
 const sameLangPosts = allPosts.filter((p) => p.slug !== post.slug && isEnPost(p.slug) === isEn);
 const sameCategoryPosts = sameLangPosts
   .filter((p) => p.data.category === category)

@@ -1,9 +1,9 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = async (context) => {
-  const blog = await getCollection('blog');
+  const blog = await getPublishedPosts();
   const koPosts = blog.filter(
     (post) =>
       !post.slug.startsWith('en-') &&

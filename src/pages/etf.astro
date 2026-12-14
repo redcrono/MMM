@@ -1,6 +1,10 @@
 ---
+import { getPublishedPaths } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EtfPortfolioSimulator from '../components/EtfPortfolioSimulator.astro';
+
+const guidePath = '/blog/2026-productive-finance-isa-guide-tax-exemption';
+const publishedPaths = await getPublishedPaths();
 ---
 
 <BaseLayout
@@ -29,10 +33,12 @@ import EtfPortfolioSimulator from '../components/EtfPortfolioSimulator.astro';
         <li><strong>SCHD 배당성장 복리</strong>: 초기 시가배당률 3.6%에 연평균 7~10%의 배당금 증액을 결합하여, 10~20년 후 원금 대비 배당수익률(Yield on Cost)이 15%를 초과하는 스노우볼을 시뮬레이션합니다.</li>
         <li><strong>절세계좌(중개형·생산적 ISA / 연금저축펀드) 필수</strong>: 일반 계좌에서 발생하는 15.4% 배당소득세를 전액 비과세 또는 과세이연하여 최종 자산 평가액을 수천만 원 이상 증액시킵니다.</li>
       </ul>
-      <div style="background: var(--primary-light); border-radius: var(--radius-md); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-        <span style="font-size: 0.875rem; font-weight: 700; color: var(--primary);">2026년 9월 1일 신설된 생산적 금융 ISA 계좌 혜택을 확인해 보세요!</span>
-        <a href="/blog/2026-productive-finance-isa-guide-tax-exemption" style="font-size: 0.85rem; font-weight: 800; color: var(--primary); text-decoration: underline;">생산적 금융 ISA 완벽 가이드 읽기 ➔</a>
-      </div>
+      {publishedPaths.has(guidePath) && (
+        <div style="background: var(--primary-light); border-radius: var(--radius-md); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+          <span style="font-size: 0.875rem; font-weight: 700; color: var(--primary);">2026년 9월 1일 신설된 생산적 금융 ISA 계좌 혜택을 확인해 보세요!</span>
+          <a href={guidePath} style="font-size: 0.85rem; font-weight: 800; color: var(--primary); text-decoration: underline;">생산적 금융 ISA 완벽 가이드 읽기 ➔</a>
+        </div>
+      )}
     </div>
   </div>
 </BaseLayout>

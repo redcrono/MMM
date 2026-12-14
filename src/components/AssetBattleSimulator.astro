@@ -1,12 +1,22 @@
 ---
+import { getPublishedGuides } from '../lib/blog';
+
 interface Props {
   isEn?: boolean;
 }
 
 const { isEn = false } = Astro.props;
+const guides = await getPublishedGuides({
+  nasdaq: '/blog/us-etf-qqqm-vs-qqq-difference',
+  sp500: '/blog/sp500-vs-nasdaq100-longterm-strategy',
+  schd: '/blog/schd-vs-jepi-monthly-dividend-comparison',
+  treasury: '/blog/treasury-bond-investment-guide',
+  gold: '/blog/gold-investment-tax-comparison-2026',
+  bank: '/blog/best-parking-accounts-cma-2026',
+});
 ---
 
-<div class="asset-battle-widget" id="asset-battle-container">
+<div class="asset-battle-widget" id="asset-battle-container" data-guides={JSON.stringify(guides)}>
   <!-- Widget Header -->
   <div class="widget-header">
     <div class="header-badge">
@@ -91,6 +101,10 @@ const { isEn = false } = Astro.props;
 </div>
 
 <script>
+  const guides: Record<string, string | undefined> = JSON.parse(
+    document.getElementById('asset-battle-container')?.dataset.guides ?? '{}'
+  );
+
   interface AssetSpec {
     id: string;
     nameKo: string;
@@ -107,7 +121,6 @@ const { isEn = false } = Astro.props;
     bg: string;
     featureKo: string;
     featureEn: string;
-    guideLink: string;
   }
 
   const ASSET_SPECS: AssetSpec[] = [
@@ -127,7 +140,6 @@ const { isEn = false } = Astro.props;
       bg: '#eff6ff',
       featureKo: '글로벌 빅테크 상위 100개 기업의 압도적 혁신 복리 성장',
       featureEn: 'Compounding upside powered by top 100 global tech leaders',
-      guideLink: '/blog/us-etf-qqqm-vs-qqq-difference'
     },
     {
       id: 'sp500',
@@ -145,7 +157,6 @@ const { isEn = false } = Astro.props;
       bg: '#eff6ff',
       featureKo: '미국 경제 500대 우량 기업 분산 투자로 검증된 100년 수익률',
       featureEn: '100-year verified compounding across 500 US large-cap corporations',
-      guideLink: '/blog/sp500-vs-nasdaq100-longterm-strategy'
     },
     {
       id: 'schd',
@@ -163,7 +174,6 @@ const { isEn = false } = Astro.props;
       bg: '#ecfdf5',
       featureKo: '매년 배당금이 10% 복리 증가하여 은퇴 시점 거대 월급 생성',
       featureEn: '10% annual dividend growth generating passive monthly retirement payouts',
-      guideLink: '/blog/schd-vs-jepi-monthly-dividend-comparison'
     },
     {
       id: 'treasury',
@@ -181,7 +191,6 @@ const { isEn = false } = Astro.props;
       bg: '#f5f3ff',
       featureKo: '가산금리+연복리+14% 분리과세 적용 시 원금 2배 이상 확정 지급',
       featureEn: 'Compounding bonus rate with separate taxation, doubling principal safely',
-      guideLink: '/blog/treasury-bond-investment-guide'
     },
     {
       id: 'gold',
@@ -199,7 +208,6 @@ const { isEn = false } = Astro.props;
       bg: '#fffbeb',
       featureKo: '금융투자소득세 및 양도소득세 100% 비과세 실물 안전자산',
       featureEn: '100% tax-free capital gains on spot gold trading account',
-      guideLink: '/blog/gold-investment-tax-comparison-2026'
     },
     {
       id: 'bank',
@@ -217,7 +225,6 @@ const { isEn = false } = Astro.props;
       bg: '#f8fafc',
       featureKo: '원금은 보존되나 물가상승률(2.5%) 감안 시 실질 구매력 정체',
       featureEn: 'Capital protected by KDIC but eroded by annual 2.5% inflation',
-      guideLink: '/blog/best-parking-accounts-cma-2026'
     }
   ];
 
@@ -312,6 +319,7 @@ const { isEn = false } = Astro.props;
       container.innerHTML = results.map((res, idx) => {
         const rankMedal = idx === 0 ? '👑 1위' : idx === 1 ? '🥈 2위' : idx === 2 ? '🥉 3위' : `${idx + 1}위`;
         const isTop = idx === 0;
+        const guideLink = guides[res.spec.id];
 
         return `
           <div class="battle-card ${isTop ? 'top-winner' : ''}">
@@ -355,10 +363,12 @@ const { isEn = false } = Astro.props;
 
             <p class="bcard-desc">${res.spec.featureKo}</p>
 
-            <a href="${res.spec.guideLink}" class="bcard-link" style="color: ${res.spec.color};">
-              <span>투자 전략 가이드 읽기</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+            ${guideLink ? `
+              <a href="${guideLink}" class="bcard-link" style="color: ${res.spec.color};">
+                <span>투자 전략 가이드 읽기</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            ` : ''}
           </div>
         `;
       }).join('');

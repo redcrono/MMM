@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../lib/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TaxSavingsCalculator from '../../components/TaxSavingsCalculator.astro';
 
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedPosts();
 const enPosts = allPosts.filter(
   (p) => p.slug.startsWith('en-') || p.slug.startsWith('korea-') || p.slug.startsWith('open-') || p.slug.startsWith('best-korea-') || p.slug.includes('-expats') || p.slug.includes('-foreigners') || p.slug.includes('travel-cards')
 );

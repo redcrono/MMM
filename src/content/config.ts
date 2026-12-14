@@ -3,6 +3,7 @@ import { defineCollection, z } from 'astro:content';
 const blogCollection = defineCollection({
   type: 'content',
   schema: z.object({
+    status: z.enum(['published', 'hold']).default('published'),
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
 
 export interface Props {
   title: string;
@@ -90,7 +90,7 @@ const fullTitle =
     : `${title} | ${brandSuffix}`;
 
 const siteRoot = 'https://www.megamomo.co.kr';
-const allBlogSlugs = new Set((await getCollection('blog')).map((p) => p.slug));
+const allBlogSlugs = new Set((await getPublishedPosts()).map((p) => p.slug));
 
 let koUrl: string | null = `${siteRoot}${Astro.url.pathname}`;
 let enUrl: string | null = `${siteRoot}/en`;

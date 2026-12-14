@@ -85,7 +85,6 @@ import StepFlow from '../../components/StepFlow.astro';
 
 > 🔗 **함께 읽으면 좋은 연관 가이드**:
 > - [2026 연말정산 소득공제·세액공제 최대 환급 전략](/blog/2026-tax-refund-checklist)
-> - [2026 중개형 ISA 계좌 비과세 혜택 총정리](/blog/2026-isa-account-benefits-drawbacks)
 `;
 
 const targetDir = path.join(__dirname, '..', 'src', 'content', 'blog');
