@@ -84,7 +84,7 @@ import StepFlow from '../../components/StepFlow.astro';
 ---
 
 > 🔗 **함께 읽으면 좋은 연관 가이드**:
-> - [2026 연말정산 소득공제·세액공제 최대 환급 전략](/blog/2026-tax-refund-checklist)
+> - [연말정산 미리보기와 카드·월세·연금 공제 점검법](/blog/2026-year-end-tax-settlement-preview-deduction-maximizer-guide)
 `;
 
 const targetDir = path.join(__dirname, '..', 'src', 'content', 'blog');

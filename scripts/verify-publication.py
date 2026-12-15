@@ -11,8 +11,8 @@ triage = Path(sys.argv[1]) if len(sys.argv) > 1 else root.parent / "triage.csv"
 with triage.open(encoding="utf-8-sig", newline="") as source:
     rows = list(csv.DictReader(source))
 
-public = {"유지", "개정", "통합"}
-excluded = {"공개보류", "삭제후보"}
+public = {"유지", "개정"}
+excluded = {"공개보류", "삭제후보", "통합"}
 unknown = {row["분류"] for row in rows} - public - excluded
 files = Counter(row["파일명"] for row in rows)
 if unknown or files != Counter(p.name for p in (root / "src/content/blog").glob("*.mdx")):
@@ -20,6 +20,9 @@ if unknown or files != Counter(p.name for p in (root / "src/content/blog").glob(
 
 published = {Path(row["파일명"]).stem for row in rows if row["분류"] in public}
 held = {Path(row["파일명"]).stem for row in rows if row["분류"] in excluded}
+for row in rows:
+    if row["분류"] == "통합" and Path(row["통합대상"]).stem not in published:
+        sys.exit(f"통합 대상이 공개 목록에 없습니다: {row['파일명']} → {row['통합대상']}")
 korean = {Path(row["파일명"]).stem for row in rows if row["언어"] == "ko"} & published
 print(f"분류표 공개 {len(published)}편, 제외 {len(held)}편", flush=True)
 if not (dist / "blog").is_dir():
@@ -42,7 +45,8 @@ check("상세 페이지", routes, published)
 
 def links(path):
     text = path.read_text(encoding="utf-8").replace(r"\/", "/")
-    return set(re.findall(r"/blog/([a-zA-Z0-9_-]+)", text))
+    # Match root-relative paths and our own absolute URLs, not external /mall/blog/ links.
+    return set(re.findall(r"(?<![\w./-])(?:https?://(?:www\.)?megamomo\.co\.kr)?/blog/([a-zA-Z0-9_-]+)", text))
 
 
 def combined(pattern):
