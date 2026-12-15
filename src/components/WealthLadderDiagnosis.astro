@@ -7,10 +7,10 @@ interface Props {
 
 const { isEn = false } = Astro.props;
 const guides = await getPublishedGuides({
-  isa: '/blog/2026-isa-account-benefits-drawbacks',
-  pension: '/blog/irp-vs-pension-savings-comparison',
+  isa: '/blog/2026-year-end-isa-account-20m-limit-carryover-tax-strategy',
+  pension: '/blog/2026-irp-pension-savings-9m-year-end-checklist',
   overdraft: '/blog/minus-bankbook-dsr-limit-guide',
-  dividends: '/blog/2026-tax-reform-dividend-isa',
+  dividends: '/blog/2026-q3-quarterly-dividend-samsung-financial-stocks-tax-guide',
 });
 ---
 
@@ -24,12 +24,12 @@ const guides = await getPublishedGuides({
       <span>{isEn ? '2026 Korea Wealth & Tax Diagnosis Engine' : '2026 대한민국 부의 사다리 & 절세 건강검진'}</span>
     </div>
     <h2 class="widget-title">
-      {isEn ? 'Where Do You Rank in Korea? Check Your Net Worth & Hidden Tax Leaks' : '내 순자산은 대한민국 상위 몇 %? 숨은 절세액 진단'}
+      {isEn ? 'Where Do You Rank in Korea? Check Your Net Worth & Pension Credit' : '내 순자산은 대한민국 상위 몇 %? 연금 세액공제 점검'}
     </h2>
     <p class="widget-subtitle">
       {isEn 
-        ? 'Based on Bank of Korea & Statistics Korea microdata. Discover your percentile tier and calculate missed tax refunds in real-time.' 
-        : '통계청 가계금융복지조사 최신 마이크로데이터 기반. 내 나이대 객관적 자산 위치와 매년 새어 나가는 세금을 10초 만에 진단해 보세요.'}
+        ? 'Estimated rankings use illustrative brackets. Check pension credits based on salary.'
+        : '자산 순위는 연령별 예시 구간으로 추정합니다. 총급여에 따른 연금계좌 공제액을 확인해 보세요.'}
     </p>
   </div>
 
@@ -52,10 +52,10 @@ const guides = await getPublishedGuides({
       <!-- 2. Annual Salary -->
       <div class="form-group">
         <div class="label-with-value">
-          <label class="form-label">{isEn ? '2. Gross Annual Salary' : '2. 세전 연봉 (소득)'}</label>
+          <label class="form-label">{isEn ? '2. Gross Annual Salary' : '2. 총급여 (근로소득만 있는 경우)'}</label>
           <span class="value-highlight" id="salary-val-display">5,500만원</span>
         </div>
-        <input type="range" id="salary-slider" min="2000" max="20000" step="200" value="5500" class="custom-range" />
+        <input type="range" id="salary-slider" min="2000" max="20000" step="100" value="5500" class="custom-range" />
         <div class="range-marks">
           <span>{isEn ? '20M' : '2,000만'}</span>
           <span>{isEn ? '60M' : '6,000만'}</span>
@@ -72,7 +72,7 @@ const guides = await getPublishedGuides({
         </div>
         <input type="range" id="networth-slider" min="-3000" max="250000" step="500" value="24000" class="custom-range" />
         <div class="range-marks">
-          <span>{isEn ? '0' : '0원'}</span>
+          <span>{isEn ? '−30M' : '−3,000만'}</span>
           <span>{isEn ? '100M' : '1억'}</span>
           <span>{isEn ? '500M' : '5억'}</span>
           <span>{isEn ? '1B' : '10억'}</span>
@@ -86,7 +86,7 @@ const guides = await getPublishedGuides({
         <div class="checkbox-list">
           <label class="checkbox-item">
             <input type="checkbox" id="check-isa" />
-            <span class="check-text">{isEn ? 'I actively invest in an ISA Tax-Free Account' : '중개형/생산적금융 ISA 계좌를 개설하여 운용 중이다'}</span>
+            <span class="check-text">{isEn ? 'I actively invest in an ISA Tax-Free Account' : 'ISA 계좌를 개설하여 운용 중이다'}</span>
           </label>
           <label class="checkbox-item">
             <input type="checkbox" id="check-irp" />
@@ -134,14 +134,14 @@ const guides = await getPublishedGuides({
         <div class="prescription-header">
           <div class="rx-icon">📋</div>
           <div>
-            <h3 class="rx-title">{isEn ? 'Missed Money & Tax Leak Prescription' : '연간 새어 나가는 세금 & 금융 진단서'}</h3>
-            <p class="rx-sub">{isEn ? 'Statutory savings you can claim immediately:' : '지금 조치 시 즉시 돌려받는 연간 환급액:'}</p>
+            <h3 class="rx-title">{isEn ? 'Account checklist' : '금융계좌 점검표'}</h3>
+            <p class="rx-sub">{isEn ? 'Employment income only. Actual credit depends on tax liability.' : '근로소득만 있고 공제할 세액이 충분한 경우를 가정합니다.'}</p>
           </div>
         </div>
 
         <div class="leak-total-box">
-          <span>{isEn ? 'Estimated Annual Lost Savings:' : '연간 놓치고 있는 숨은 돈:'}</span>
-          <strong class="leak-total-amount" id="leak-total-text">+2,025,000원 / 년</strong>
+          <span>{isEn ? 'Annual credit on KRW 9M eligible contributions:' : '연금 공제 대상 900만 원 납입 시 지방세 포함 공제액'}</span>
+          <strong class="leak-total-amount" id="leak-total-text">—</strong>
         </div>
 
         <div class="leak-items-list" id="leak-items-container">
@@ -167,11 +167,12 @@ const guides = await getPublishedGuides({
 </div>
 
 <script>
+  import { pensionCredit } from '../lib/tax';
   const guides: Record<string, string | undefined> = JSON.parse(
     document.getElementById('wealth-ladder-container')?.dataset.guides ?? '{}'
   );
 
-  // Statistics Korea & Bank of Korea Microdata Matrix (Age-stratified Net Worth & Income percentiles)
+  // Illustrative brackets (Age-stratified Net Worth & Income percentiles)
   // [Threshold for Top 1%, Top 5%, Top 10%, Top 20%, Top 30%, Top 50%] in 10,000 KRW
   const STAT_DATA: Record<string, { nw: number[]; salary: number[] }> = {
     '20': {
@@ -199,7 +200,8 @@ const guides = await getPublishedGuides({
   let currentAge = '30';
 
   function formatMoneyKo(val: number): string {
-    if (val <= 0) return '0원';
+    if (val < 0) return `-${Math.abs(val).toLocaleString('ko-KR')}만원`;
+    if (val === 0) return '0원';
     if (val >= 10000) {
       const eok = Math.floor(val / 10000);
       const man = val % 10000;
@@ -264,10 +266,10 @@ const guides = await getPublishedGuides({
       tierComment = '대한민국 최상위 1% 자산가 그룹입니다. 자산 방어와 증여·상속 절세가 핵심입니다.';
     } else if (nwP <= 5.0) {
       tierTitle = '🏆 플래티넘 (상위 5%)';
-      tierComment = '자산 증식 가속 단계입니다. 고배당 분리과세와 종부세 14억 공제를 적극 활용하세요.';
+      tierComment = '주택분 종부세는 공시가격과 1세대 1주택 해당 여부에 따라 달라집니다.';
     } else if (nwP <= 15.0) {
       tierTitle = '🥇 골드 (상위 15%)';
-      tierComment = '동년배 최상위권입니다! ISA 만기 풍차돌리기와 IRP 148만 환급으로 복리를 극대화하세요.';
+      tierComment = 'ISA 만기와 연금계좌 공제 대상 납입액을 함께 확인하세요.';
     } else if (nwP <= 35.0) {
       tierTitle = '🥈 실버 (상위 35%)';
       tierComment = '탄탄한 중산층입니다. 연말정산 절세계좌와 비과세 계좌를 채우면 상위 10% 진입이 가시권입니다.';
@@ -290,59 +292,45 @@ const guides = await getPublishedGuides({
     if (gaugeBar) gaugeBar.style.width = `${Math.max(5, 100 - nwP)}%`;
     if (gaugeComment) gaugeComment.textContent = tierComment;
 
-    // Calculate Missed Money & Prescriptions
-    let totalLeak = 0;
-    const leakItems: Array<{ icon: string; title: string; amount: string; desc: string; link?: string }> = [];
-
+    const credit = pensionCredit(salary * 10000, 6000000, 3000000);
+    const leakTotalEl = document.getElementById('leak-total-text');
+    if (leakTotalEl) leakTotalEl.textContent = credit.toLocaleString('ko-KR') + '원';
+    const leakItems = [];
     if (!checkIsa?.checked) {
-      const isaSavings = 540000;
-      totalLeak += isaSavings;
       leakItems.push({
-        icon: '⚠️',
-        title: '중개형/생산적금융 ISA 계좌 미활용',
-        amount: '+54만 원 / 년',
-        desc: '국내 주식·배당 ETF 투자 시 15.4% 배당소득세(최대 1,000만원 비과세) 불필요 납부 중',
+        icon: '💡',
+        title: 'ISA 비과세 한도',
+        amount: '일반형 200만 원',
+        desc: '해지 시 과세 대상 순소득 기준입니다. 서민형·농어민형은 400만 원까지 비과세이며 초과분은 지방세 포함 9.9% 분리과세합니다.',
         link: guides.isa
       });
     }
-
     if (!checkIrp?.checked) {
-      const irpTaxRate = salary <= 5500 ? 0.165 : 0.132;
-      const irpRefund = Math.round(9000000 * irpTaxRate);
-      totalLeak += irpRefund;
       leakItems.push({
-        icon: '⚠️',
-        title: '연금저축/IRP 연 900만 세액공제 미수령',
-        amount: `+${(irpRefund / 10000).toFixed(1)}만 원 환급`,
-        desc: `총급여 기준 연말정산에서 매년 돌려받을 수 있는 13월의 월급 환급금 미청구 상태`,
+        icon: '💡',
+        title: '연금저축·IRP 세액공제',
+        amount: '합산 한도 900만 원',
+        desc: '연금저축 단독 한도는 600만 원입니다. 실제 환급액은 납입액과 기납부세액 등에 따라 달라집니다.',
         link: guides.pension
       });
     }
-
     if (checkMinus?.checked) {
       leakItems.push({
-        icon: '🚨',
-        title: '마이너스통장 보유로 DSR 대출 한도 잠식',
-        amount: '주담대 약 1.4억 잠식',
-        desc: '잔액이 0원이어도 개설 한도 전액이 5년 원리금으로 잡혀 주택담보대출 한도가 대폭 깎임',
+        icon: '💡',
+        title: '마이너스통장 한도 확인',
+        amount: 'DSR 심사',
+        desc: '사용 잔액이 없어도 약정 한도가 대출 심사에 영향을 줄 수 있습니다.',
         link: guides.overdraft
       });
     }
-
-    // High income & assets tax optimization advice
     if (salary >= 8000) {
       leakItems.push({
         icon: '💡',
-        title: '2026 고배당기업 25% 분리과세 대상',
-        amount: '최고 49.5% 누진세 방어',
-        desc: '금융소득 2,000만 원 초과 시 종합과세를 피하고 25% 단일세율을 적용받는 세법개정안 활용',
+        title: '고배당기업 배당소득 분리과세',
+        amount: '요건 확인',
+        desc: '총급여만으로 적용 여부를 판단할 수 없습니다. 기업 요건과 배당소득 구간을 확인하세요.',
         link: guides.dividends
       });
-    }
-
-    const leakTotalEl = document.getElementById('leak-total-text');
-    if (leakTotalEl) {
-      leakTotalEl.textContent = totalLeak > 0 ? `+${totalLeak.toLocaleString()}원 / 년` : '✨ 완벽한 절세 관리 중!';
     }
 
     const leakContainer = document.getElementById('leak-items-container');
@@ -350,7 +338,7 @@ const guides = await getPublishedGuides({
       if (leakItems.length === 0) {
         leakContainer.innerHTML = `
           <div style="padding: 1rem; text-align: center; color: var(--secondary); font-weight: 700; font-size: 0.95rem;">
-            🎉 축하합니다! 주요 절세계좌를 모두 활용하여 연간 수백만 원의 세금을 완벽히 방어하고 계십니다.
+            선택한 항목을 바탕으로 계좌별 납입액을 확인하세요.
           </div>
         `;
       } else {
@@ -401,8 +389,8 @@ const guides = await getPublishedGuides({
       `🏷️ 나의 자산 티어: ${tierBadge} (${currentAge}대)\n` +
       `📈 순자산 백분위: ${nwP}\n` +
       `💵 소득 백분위: ${salP}\n` +
-      `💡 연간 즉시 챙길 수 있는 숨은 돈: ${leakTotal}\n\n` +
-      `👉 나의 순자산 순위 & 절세 환급액 무료 진단하기: https://megamoneymomentum.com/ladder`;
+      `💡 공제 대상 연금 납입액 900만 원 가정 시 세액공제: ${leakTotal}\n\n` +
+      `👉 나의 순자산 순위 & 연금 세액공제 예시 보기: https://www.megamomo.co.kr/ladder`;
 
     navigator.clipboard.writeText(summaryText).then(() => {
       const toast = document.getElementById('copy-toast');

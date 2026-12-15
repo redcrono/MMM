@@ -6,7 +6,7 @@ import TaxSavingsCalculator from '../../components/TaxSavingsCalculator.astro';
 const toolCards = [
   {
     title: 'ETF Portfolio & Dividend Compound Simulator',
-    desc: 'Simulate asset allocation across S&P 500, Nasdaq 100, SCHD, JEPI, and K-ValueUp ETFs with compound DRIP returns and tax savings.',
+    desc: 'Simulate asset allocation across S&P 500, Nasdaq 100, SCHD, JEPI, and K-ValueUp ETFs with compound DRIP returns and distribution taxes.',
     category: 'Stocks & ETFs',
     badge: 'badge-stocks',
     icon: '📈',
@@ -14,7 +14,7 @@ const toolCards = [
   },
   {
     title: '10-Year ₩100M 6-Asset Compound Growth Battle',
-    desc: 'Compare 10-year and 20-year after-tax returns across US index ETFs, high-yield dividend funds, gold, bonds, and cash.',
+    desc: 'Compare 10-year and 20-year pre-tax returns across US index ETFs, high-yield dividend funds, gold, bonds, and cash.',
     category: 'Wealth & Savings',
     badge: 'badge-wealth',
     icon: '⚔️',
@@ -22,31 +22,25 @@ const toolCards = [
   },
   {
     title: 'Year-End Tax Settlement Calculator (IRP/Pension)',
-    desc: 'Simulates exact tax refund windfalls (13.2% vs. 16.5% tax credit tiers) based on gross annual salary and contributions.',
+    desc: 'Estimates pension tax credits based on salary and eligible contributions.',
     category: 'Tax & Filing',
     badge: 'badge-tax',
     icon: '📊'
   },
   {
-    title: 'Seoul Stage 3 Stress DSR Mortgage Simulator',
-    desc: 'Models borrowing capacity haircuts and maximum allowable loan sizes under 3.0% stress add-on rates.',
-    category: 'Banking & Credit',
-    badge: 'badge-credit',
-    icon: '🏠'
-  },
-  {
-    title: 'Daily Compound Interest vs. Checking APY Tool',
-    desc: 'Calculates after-tax cash returns on high-yield digital bank parking accounts with KDIC 50M protection.',
-    category: 'Wealth & Savings',
-    badge: 'badge-wealth',
-    icon: '💰'
+    title: 'Korean Housing Tax Calculator',
+    desc: 'Compare individual and joint ownership using official home values. In Korean.',
+    category: 'Tax',
+    badge: 'badge-tax',
+    icon: '🏠',
+    link: '/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide#housing-tax'
   }
 ];
 ---
 
 <BaseLayout
   title="Financial Calculators & Tax Simulators Hub | MegaMoneyMomentum (MMM)"
-  description="Interactive financial modeling tools for Korean Year-End Tax Settlement refunds, Korea Wealth Ladder percentile diagnosis, Seoul Stage 3 Stress DSR limits, and compound interest."
+  description="Pension tax credits, housing tax, net worth estimates and investment scenarios in Korea."
 >
   <div class="container" style="padding: 2rem 0 4rem 0;">
     <!-- Hero Header -->
@@ -70,7 +64,7 @@ const toolCards = [
         Financial Calculators & <span style="color: var(--primary);">Simulators Hub</span>
       </h1>
       <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin: 0 auto; line-height: 1.6;">
-        Instantly simulate tax refunds, mortgage borrowing capacity, and compound interest returns without dealing with complex statutory tax formulas.
+        Explore pension tax credits, housing tax and hypothetical portfolio returns.
       </p>
     </header>
 

@@ -6,7 +6,7 @@ import TaxSavingsCalculator from '../components/TaxSavingsCalculator.astro';
 const toolCards = [
   {
     title: '글로벌 ETF 포트폴리오 & 배당 복리 시뮬레이터',
-    desc: 'S&P500, 나스닥100, SCHD 배당성장, JEPI, K-밸류업 ETF를 조합해 10년 후 총 자산과 은퇴 월 배당금, 절세액을 실시간 시뮬레이션합니다.',
+    desc: 'S&P500, 나스닥100, SCHD 배당성장, JEPI, K-밸류업 ETF를 조합해 10년 후 총 자산과 은퇴 월 배당금, 분배금 관련 세액을 실시간 시뮬레이션합니다.',
     category: '주식·ETF',
     badge: 'badge-stocks',
     icon: '📈',
@@ -14,7 +14,7 @@ const toolCards = [
   },
   {
     title: '1억원 10년 굴리기: 6대 자산 복리 배틀',
-    desc: '미국 지수, 월배당주, 금, 국채, 파킹통장의 10년·20년 세후 수익률과 은퇴 월배당금을 1초 만에 맞비교합니다.',
+    desc: '미국 지수, 월배당주, 금, 국채, 파킹통장의 10년·20년 세전 수익률과 월평균 배당 추정액을 1초 만에 맞비교합니다.',
     category: '자산관리',
     badge: 'badge-wealth',
     icon: '⚔️',
@@ -22,31 +22,25 @@ const toolCards = [
   },
   {
     title: '연말정산 절세 계산기 (IRP/연금저축)',
-    desc: '총급여와 납입 금액을 입력하면 13월의 월급 환급액(13.2% vs 16.5%)을 즉시 실시간 계산합니다.',
+    desc: '총급여와 연금저축·IRP 본인 납입액에 따른 세액공제 가능액을 계산합니다.',
     category: '세무·절세',
     badge: 'badge-tax',
     icon: '📊'
   },
   {
-    title: '수도권 스트레스 DSR 주담대 한도 계산기',
-    desc: '연봉과 대출 기간, 금리를 기반으로 3단계 스트레스 DSR(가산금리 1.5%p) 적용 후 실제 대출 한도 축소액을 산출합니다.',
-    category: '대출·신용',
-    badge: 'badge-credit',
-    icon: '🏠'
-  },
-  {
-    title: '파킹통장 일복리 vs 단리 이자 계산기',
-    desc: '예치 금액과 기간에 따라 매일 지금 이자받기(일복리 APY)와 일반 입출금 통장 간 세후 실수령 이자 격차를 계산합니다.',
-    category: '자산관리',
-    badge: 'badge-wealth',
-    icon: '💰'
+    title: '주택분 종합부동산세 계산기',
+    desc: '공시가격과 부부 지분에 따른 인별 과세표준과 세액공제 전 종부세를 비교합니다.',
+    category: '세무·절세',
+    badge: 'badge-tax',
+    icon: '🏠',
+    link: '/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide#housing-tax'
   }
 ];
 ---
 
 <BaseLayout
   title="금융 계산기 & 절세 시뮬레이터 허브 | 메가머니모멘텀 (MMM)"
-  description="연말정산 절세 계산기, 대한민국 부의 사다리 진단기, 수도권 스트레스 DSR 대출 한도 시뮬레이터, 파킹통장 일복리 이자 계산기 등 실전 금융 도구 모음."
+  description="연금계좌 세액공제와 주택분 종부세, 자산별 복리 효과를 입력 조건에 따라 계산해 보세요."
 >
   <div class="container" style="padding: 2rem 0 4rem 0;">
     <!-- Hero Header -->
@@ -70,7 +64,7 @@ const toolCards = [
         금융 계산기 & <span style="color: var(--primary);">시뮬레이터 허브</span>
       </h1>
       <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin: 0 auto; line-height: 1.6;">
-        복잡한 세법 공식과 은행 대출 규정을 직접 계산하지 않고, 실시간 입력만으로 나의 실제 절세 환급액과 대출 가능액을 시뮬레이션해 보세요.
+        총급여와 납입액을 입력해 연금 세액공제를 확인하거나 주택분 종부세와 자산별 복리 효과를 비교해 보세요.
       </p>
     </header>
 

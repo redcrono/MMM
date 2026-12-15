@@ -26,58 +26,39 @@ const isEn = lang === 'en';
     </div>
     <div>
       <h3 class="calc-title">
-        {isEn ? "2026 Korea Pension (IRP / Pension Savings) Tax Refund Calculator" : "2026 연금계좌(IRP/연금저축) 세액공제 예상 환급액 계산기"}
+        {isEn ? "2026 Korea Pension (IRP / Pension Savings) Tax Credit Calculator" : "2026 연금계좌(IRP/연금저축) 세액공제 계산기"}
       </h3>
       <p class="calc-subtitle">
-        {isEn ? "Simulate your estimated February year-end tax settlement refund based on annual deposits." : "연간 납입액과 총급여에 따른 예상 연말정산 환급금을 즉시 시뮬레이션합니다."}
+        {isEn ? "For residents with employment income only. Enter annual personal contributions in KRW 10,000 units." : "근로소득만 있는 거주자의 연간 본인 부담금을 만 원 단위로 입력하세요."}
       </p>
     </div>
   </div>
 
   <div class="calc-form-grid">
     <div class="calc-field">
-      <label for="salary-select" class="calc-label">
-        {isEn ? "Gross Annual Salary Bracket" : "총급여(연봉) 구간"}
-      </label>
-      <select id="salary-select" class="calc-select">
-        <option value="0.165">{isEn ? "≤ 55 Million KRW (16.5% Deduction Rate)" : "5,500만 원 이하 (공제율 16.5%)"}</option>
-        <option value="0.132">{isEn ? "> 55 Million KRW (13.2% Deduction Rate)" : "5,500만 원 초과 (공제율 13.2%)"}</option>
-      </select>
+      <label for="salary-select" class="calc-label">{isEn ? 'Gross salary (KRW 10,000)' : '총급여 (만 원)'}</label>
+      <input id="salary-select" type="number" min="0" step="any" required value="5500" class="calc-select" />
     </div>
-
     <div class="calc-field">
-      <label for="deposit-amount" class="calc-label">
-        {isEn ? "Annual Contribution (Max 9M KRW)" : "연간 총 납입액 (최대 900만 원)"}
-      </label>
-      <select id="deposit-amount" class="calc-select">
-        <option value="3000000">{isEn ? "3,000,000 KRW (250K KRW/month)" : "300만 원 (월 25만 원)"}</option>
-        <option value="6000000">{isEn ? "6,000,000 KRW (Pension Savings Cap)" : "600만 원 (연금저축 단독 한도)"}</option>
-        <option value="9000000" selected>{isEn ? "9,000,000 KRW (Pension Savings + IRP Cap)" : "900만 원 (연금저축+IRP 합산 최대 한도)"}</option>
-      </select>
+      <label for="deposit-amount" class="calc-label">{isEn ? 'Pension savings (KRW 10,000)' : '연금저축 (만 원)'}</label>
+      <input id="deposit-amount" type="number" min="0" step="any" required value="600" class="calc-select" />
+    </div>
+    <div class="calc-field">
+      <label for="irp-amount" class="calc-label">{isEn ? 'IRP / DC (KRW 10,000)' : 'IRP·DC 본인 납입 (만 원)'}</label>
+      <input id="irp-amount" type="number" min="0" step="any" required value="300" class="calc-select" />
     </div>
   </div>
 
+  <p>{isEn
+    ? 'Eligible up to KRW 6M for pension savings and KRW 9M combined. Including local tax, 16.5% up to KRW 55M salary and 13.2% above. Excludes special transfers.'
+    : '연금저축 최대 600만 원, 합산 최대 900만 원까지 공제 대상입니다. 지방소득세 포함 총급여 5,500만 원 이하는 16.5%, 초과는 13.2%입니다. ISA 만기 전환 등 특례는 제외합니다.'}</p>
   <div class="calc-result-box">
     <div class="calc-result-main">
-      <span class="calc-result-label">
-        {isEn ? "Estimated Year-End Tax Refund (Feb)" : "내년 2월 예상 연말정산 환급금"}
-      </span>
-      <div id="refund-result" class="calc-result-value">
-        {isEn ? "1,485,000 KRW" : "1,485,000 원"}
-      </div>
+      <span class="calc-result-label">{isEn ? 'Potential credit' : '세액공제 가능액'}</span>
+      <output id="refund-result" data-lang={lang} class="calc-result-value"></output>
     </div>
     <div class="calc-result-note">
-      {isEn ? (
-        <>
-          * Includes 10% local income tax<br />
-          * Actual refund applies within calculated tax liability
-        </>
-      ) : (
-        <>
-          * 지방소득세 10% 포함 기준<br />
-          * 실제 환급액은 결정세액 한도 내 적용
-        </>
-      )}
+      {isEn ? 'Actual savings depend on tax liability. Refunds also depend on withholding.' : '실제 공제는 남은 세액에 한하며 환급액은 기납부세액에 따라 달라집니다.'}
     </div>
   </div>
 </div>
@@ -200,19 +181,19 @@ const isEn = lang === 'en';
   }
 </style>
 
-<script is:inline define:vars={{ isEn }}>
-  const salarySelect = document.getElementById('salary-select');
-  const depositSelect = document.getElementById('deposit-amount');
-  const refundResult = document.getElementById('refund-result');
-
-  function calculateTaxRefund() {
-    const rate = parseFloat(salarySelect.value);
-    const deposit = parseInt(depositSelect.value, 10);
-    const refund = Math.round(deposit * rate);
-    const unit = isEn ? ' KRW' : ' 원';
-    refundResult.textContent = refund.toLocaleString(isEn ? 'en-US' : 'ko-KR') + unit;
+<script>
+  import { pensionCredit } from '../lib/tax';
+  const result = document.getElementById('refund-result')!;
+  const fields = Array.from(document.querySelectorAll<HTMLInputElement>('.calculator-widget input'));
+  function updateCredit() {
+    const en = result.dataset.lang === 'en';
+    const [salary, savings, irp] = fields.map(field => Math.round(field.valueAsNumber * 10000));
+    if (fields.some(field => !field.validity.valid) || savings + irp > 18_000_000) {
+      result.textContent = en ? 'Check inputs (KRW 18M annual limit)' : '입력값 확인 (납입 합계 연 1,800만 원 이내)';
+      return;
+    }
+    result.textContent = pensionCredit(salary, savings, irp).toLocaleString('ko-KR') + (en ? ' KRW' : '원');
   }
-
-  salarySelect?.addEventListener('change', calculateTaxRefund);
-  depositSelect?.addEventListener('change', calculateTaxRefund);
+  fields.forEach(field => field.addEventListener('input', updateCredit));
+  updateCredit();
 </script>

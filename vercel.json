@@ -6,5 +6,32 @@
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/2026-raise-credit-score-to-950-kcb-nice-master-guide",
+      "destination": "/blog/raise-credit-score-to-900",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-us-stock-250m-capital-gains-tax-loss-harvesting",
+      "destination": "/blog/overseas-stock-capital-gains-tax",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-tax-refund-checklist",
+      "destination": "/blog/2026-year-end-tax-settlement-preview-deduction-maximizer-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-year-end-tax-credit-card-threshold-strategy",
+      "destination": "/blog/credit-vs-check-card-tax-ratio",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/treasury-bond-investment-guide",
+      "destination": "/blog/2026-individual-investor-government-bonds-5yr-10yr-tax-benefit-guide",
+      "statusCode": 301
+    }
   ]
 }

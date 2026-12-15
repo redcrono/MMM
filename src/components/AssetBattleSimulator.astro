@@ -30,8 +30,8 @@ const guides = await getPublishedGuides({
     </h2>
     <p class="widget-subtitle">
       {isEn 
-        ? 'Real-time after-tax compounding model across US Equities, Dividend Cash Flow, Sovereign Bonds, Gold, and Bank Deposits.' 
-        : 'S&P500, 나스닥100, SCHD(월배당금), 국채20년물, 금 현물, 은행 예금의 10년 후 세후 자산과 월 배당금을 실시간 비교해 보세요.'}
+        ? 'Real-time pre-tax compounding model across US Equities, Dividend Cash Flow, Sovereign Bonds, Gold, and Bank Deposits.'
+        : 'S&P500, 나스닥100, SCHD, 국채20년물, 금 현물, 은행 예금의 세전 자산과 월평균 배당 추정액을 실시간 비교해 보세요.'}
     </p>
   </div>
 
@@ -114,8 +114,6 @@ const guides = await getPublishedGuides({
     tagEn: string;
     cagr: number; // Annual compound growth rate
     divYield: number; // Dividend yield
-    divGrowth: number; // Dividend growth rate per annum
-    taxRate: number; // After-tax rate (0.22 overseas stock cap gains with 2.5M deduction, 0 for ISA/KRX Gold)
     icon: string;
     color: string;
     bg: string;
@@ -133,8 +131,6 @@ const guides = await getPublishedGuides({
       tagEn: '🚀 Tech Growth',
       cagr: 0.142,
       divYield: 0.006,
-      divGrowth: 0.08,
-      taxRate: 0.154,
       icon: '🚀',
       color: '#2563eb',
       bg: '#eff6ff',
@@ -150,8 +146,6 @@ const guides = await getPublishedGuides({
       tagEn: '🏛️ Core Index',
       cagr: 0.105,
       divYield: 0.015,
-      divGrowth: 0.06,
-      taxRate: 0.154,
       icon: '🏛️',
       color: '#1d4ed8',
       bg: '#eff6ff',
@@ -167,47 +161,41 @@ const guides = await getPublishedGuides({
       tagEn: '💵 Monthly Cash Flow',
       cagr: 0.075,
       divYield: 0.036,
-      divGrowth: 0.10,
-      taxRate: 0.154,
       icon: '💵',
       color: '#059669',
       bg: '#ecfdf5',
-      featureKo: '매년 배당금이 10% 복리 증가하여 은퇴 시점 거대 월급 생성',
-      featureEn: '10% annual dividend growth generating passive monthly retirement payouts',
+      featureKo: '배당 재투자를 포함한 총수익률 가정. 마지막 평가액의 연 3.6%를 월평균으로 표시',
+      featureEn: 'Monthly equivalent based on an illustrative 3.6% annual yield',
     },
     {
       id: 'treasury',
       nameKo: '개인투자용 국채 20년물',
       nameEn: 'Retail Sovereign Treasury 20Y',
       ticker: 'KTB 20Y',
-      tagKo: '🇰🇷 원금 100% 보장 국채',
-      tagEn: '🇰🇷 100% Guaranteed',
+      tagKo: '🇰🇷 국채 수익률 가정',
+      tagEn: '🇰🇷 Bond scenario',
       cagr: 0.043,
       divYield: 0,
-      divGrowth: 0,
-      taxRate: 0.154,
       icon: '🛡️',
       color: '#7c3aed',
       bg: '#f5f3ff',
-      featureKo: '가산금리+연복리+14% 분리과세 적용 시 원금 2배 이상 확정 지급',
-      featureEn: 'Compounding bonus rate with separate taxation, doubling principal safely',
+      featureKo: '일정 수익률을 가정한 비교로 실제 발행 금리와 중도환매 조건은 다를 수 있습니다.',
+      featureEn: 'Illustrative yield excluding early redemption terms',
     },
     {
       id: 'gold',
       nameKo: 'KRX 금 현물 (금 투자)',
       nameEn: 'KRX Physical Gold Spot',
       ticker: 'GOLD',
-      tagKo: '🥇 인플레이션 헤지 비과세',
-      tagEn: '🥇 Tax-Free Hedge',
+      tagKo: '🥇 금 현물',
+      tagEn: '🥇 Gold',
       cagr: 0.065,
       divYield: 0,
-      divGrowth: 0,
-      taxRate: 0,
       icon: '🥇',
       color: '#d97706',
       bg: '#fffbeb',
-      featureKo: '금융투자소득세 및 양도소득세 100% 비과세 실물 안전자산',
-      featureEn: '100% tax-free capital gains on spot gold trading account',
+      featureKo: '거래 수수료와 실물 인출 비용은 제외합니다.',
+      featureEn: 'Trading fees and withdrawal costs excluded',
     },
     {
       id: 'bank',
@@ -218,8 +206,6 @@ const guides = await getPublishedGuides({
       tagEn: '🏦 Cash Parking',
       cagr: 0.025,
       divYield: 0,
-      divGrowth: 0,
-      taxRate: 0.154,
       icon: '🏦',
       color: '#64748b',
       bg: '#f8fafc',
@@ -247,7 +233,7 @@ const guides = await getPublishedGuides({
     spec: AssetSpec
   ) {
     const months = years * 12;
-    const monthlyRate = spec.cagr / 12;
+    const monthlyRate = Math.pow(1 + spec.cagr, 1 / 12) - 1;
     const initialWon = initPrincipalMan * 10000;
     const monthlyWon = monthlyDepositMan * 10000;
 
@@ -266,7 +252,7 @@ const guides = await getPublishedGuides({
     // SCHD Monthly Dividend Calculation
     let monthlyDividendWon = 0;
     if (spec.id === 'schd') {
-      const finalYield = spec.divYield * Math.pow(1 + spec.divGrowth, years);
+      const finalYield = spec.divYield;
       monthlyDividendWon = Math.round((balance * finalYield) / 12);
     }
 
@@ -338,26 +324,26 @@ const guides = await getPublishedGuides({
               </div>
               <div>
                 <h3 class="bcard-title">${res.spec.nameKo}</h3>
-                <span class="bcard-ticker">${res.spec.ticker}</span>
+                <span class="bcard-ticker">${res.spec.ticker} · 연 ${(res.spec.cagr * 100).toFixed(1)}% 가정</span>
               </div>
             </div>
 
             <!-- Big Final Result Value -->
             <div class="bcard-result-box">
-              <span class="bcard-result-label">${currentYears}년 후 예상 세후 자산:</span>
+              <span class="bcard-result-label">${currentYears}년 후 예상 세전 자산:</span>
               <strong class="bcard-final-amount" style="color: ${res.spec.color};">
                 ${formatMoneyKoBattle(res.finalBalanceMan)}
               </strong>
               <div class="bcard-profit-pill">
-                <span>순수익 +${formatMoneyKoBattle(res.netProfitMan)}</span>
+                <span>세전 수익 +${formatMoneyKoBattle(res.netProfitMan)}</span>
                 <strong>(+${res.profitPercent}%)</strong>
               </div>
             </div>
 
             ${res.monthlyDividendWon > 0 ? `
               <div class="dividend-callout-box">
-                <span class="div-label">💰 10년 뒤 매월 입금되는 월 배당금:</span>
-                <strong class="div-amount">월 ${(res.monthlyDividendWon / 10000).toFixed(1)}만 원 / 월</strong>
+                <span class="div-label">💰 ${currentYears}년 뒤 월평균 배당 추정액 (세전)</span>
+                <strong class="div-amount">${(res.monthlyDividendWon / 10000).toFixed(1)}만 원 / 월</strong>
               </div>
             ` : ''}
 

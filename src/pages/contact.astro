@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </header>
 
     <div class="article-content">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); overflow-wrap: anywhere; gap: 1.5rem; margin: 2rem 0;">
         <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem;">
           <h3 style="margin-top: 0; margin-bottom: 0.5rem; font-size: 1.15rem; color: var(--text-main);">📧 공식 이메일 문의</h3>
           <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">
@@ -40,7 +40,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <h2>온라인 빠른 문의 접수</h2>
+      <h2>메일 앱으로 문의하기</h2>
+      <p>아래 내용을 입력한 후 메일 앱에서 전송을 완료해 주세요. 이 페이지에서 바로 접수되지는 않습니다.</p>
       <form id="mmm-contact-form" style="display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; background: var(--bg-card); padding: 1.75rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color);">
         <div>
           <label for="name" style="display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--text-main);">성함 또는 닉네임 *</label>
@@ -67,17 +68,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <textarea id="message" rows="5" required placeholder="문의하실 내용을 구체적으로 작성해 주세요." style="width: 100%; padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-main); color: var(--text-main); font-family: inherit; resize: vertical;"></textarea>
         </div>
 
-        <button type="submit" style="background: var(--primary); color: #ffffff; padding: 0.85rem 1.5rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 1rem; align-self: flex-start; cursor: pointer; border: none; transition: background 0.15s ease;">
-          문의 내용 전송하기
+        <button type="submit" disabled style="background: var(--primary); color: #ffffff; padding: 0.85rem 1.5rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 1rem; align-self: flex-start; cursor: pointer; border: none; transition: background 0.15s ease;">
+          메일 앱에서 작성하기
         </button>
 
         <div id="contact-status" style="display: none; padding: 1rem 1.25rem; border-radius: var(--radius-sm); background: var(--secondary-light); color: var(--secondary); font-weight: 700; font-size: 0.92rem; line-height: 1.5;">
-          메일 앱에서 내용을 확인한 뒤 전송해 주세요.
+          메일 앱에서 직접 전송해 주세요. 앱이 열리지 않으면 위 이메일 주소로 보내 주세요.
         </div>
       </form>
 
       <script is:inline>
-        document.getElementById('mmm-contact-form')?.addEventListener('submit', function (e) {
+        const contactForm = document.getElementById('mmm-contact-form');
+        contactForm.querySelector('button').disabled = false;
+        contactForm.addEventListener('submit', function (e) {
           e.preventDefault();
           var name = document.getElementById('name').value.trim();
           var email = document.getElementById('email').value.trim();

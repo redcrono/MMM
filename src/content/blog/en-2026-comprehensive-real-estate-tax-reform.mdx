@@ -1,140 +1,27 @@
 ---
 status: hold
-title: "2026 Korea Comprehensive Real Estate Holding Tax Reform: 1.4B KRW 1-Home Deduction & Value-Based Single Tax Guide"
-description: "A comprehensive breakdown of South Korea's Ministry of Economy and Finance 2026 Comprehensive Real Estate Holding Tax (종합부동산세) reforms. Single-homeowner standard exemption raised from 1.2B to 1.4B KRW (market value ~2B KRW), repeal of punitive multi-home surcharges, and simulation tables."
+title: "2026 Korean housing tax by ownership type"
+description: "Estimate the taxable base and progressive tax before credits from official home values."
 pubDate: 2026-08-22
 category: "tax"
 categoryName: "Tax Strategies & Filing"
 tags: ["KoreaPropertyTax", "ComprehensiveRealEstateTaxKorea", "KoreaHoldingTax2026", "ExpatPropertyTaxKorea", "SeoulRealEstateTax"]
 featured: true
-readingTime: "8 min"
+readingTime: "2 min"
 heroImage: "/images/real_estate_tax_hero.jpg"
 officialSources:
-  - name: "Ministry of Economy and Finance (Property Tax Division 2026 Framework)"
-    url: "https://www.moef.go.kr/eng"
-  - name: "National Tax Service (Comprehensive Real Estate Tax Simulator)"
-    url: "https://www.hometax.go.kr"
-  - name: "Korea Real Estate Board (Official Public Assessed Price Registry)"
-    url: "https://www.realtyprice.kr"
+  - name: "국세청 개인 주택분 종합부동산세 세액계산 흐름도"
+    url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7735&mi=2353"
+  - name: "국세청 2026년 종합부동산세 신고 안내"
+    url: "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&nttSn=1356421"
 ---
 
-import InfographicCard from '../../components/InfographicCard.astro';
-import StepFlow from '../../components/StepFlow.astro';
 import ComprehensiveRealEstateTaxCalculator from '../../components/ComprehensiveRealEstateTaxCalculator.astro';
 
-For residential property owners and foreign investors in South Korea, the <strong>Comprehensive Real Estate Holding Tax (종합부동산세 or 'Jongbuse')</strong> represents the most consequential annual property holding levy.
-
-Under the <strong>2026 Property Tax Reform</strong>, the baseline statutory tax exemption for actual-resident single homeowners has been <strong>expanded from 1.2 Billion to 1.4 Billion KRW in officially assessed value (equivalent to ~2.0 Billion KRW / $1.5M in market price)</strong>, completely exempting the vast majority of middle-class primary residences.
-
-Furthermore, punitive multi-home progressive surcharges based purely on property count have been <strong>repealed in favor of a normalized single rate schedule based strictly on total aggregate assessed value</strong>.
-
-This master guide details the 2026 statutory framework, property value holding tax simulations, and joint-ownership tax optimization strategies.
-
----
-
-## 1. 3 Major Pillars of the 2026 Property Tax Reform
-
-<InfographicCard title="2026 Real Estate Holding Tax 3 Core Transformations" type="primary" subtitle="Comprehensive Real Estate Holding Tax Act Revisions">
-  <div style="overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
-      <thead>
-        <tr style="background: var(--primary-light);">
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Reform Pillar</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Key Statutory Policy</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">Homeowner Impact</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">1. 1.4B KRW Base Deduction</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">1-homeowner deduction expanded from <strong>1.2B to 1.4B KRW</strong></td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: var(--primary); font-weight: 700;"><strong>Zero holding tax for apartments &le; 2.0B KRW market price ⭐</strong></td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">2. Value-Based Single Rate</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">Repeal of punitive multi-home brackets (max 5.0% ➔ unified standard scale)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: var(--secondary); font-weight: 700;">Fair taxation proportional to aggregate asset value</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">3. Long-Term Holding Credit</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">Combined elderly (up to 40%) and long-term residency (up to 50%) credits capped at 80%</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">Protects long-term senior homeowners on fixed incomes</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</InfographicCard>
-
----
-
-## 2. Statutory Assessment Formula & Live Tax Simulator
-
-Under statutory regulations, the property tax assessment multiplies net assessed equity by the <strong>60% statutory fair market value ratio</strong>:
-
-> 📌 <strong>[Statutory Holding Tax Assessment Formula]</strong>  
-> <strong>Tax Base</strong> = (Total National Assessed Price - Base Exemption) × <strong>Fair Market Value Ratio (60%)</strong>  
-> - <strong>Base Exemption</strong>: 1-Homeowner <strong>1.4 Billion KRW</strong> / Joint Couple <strong>1.8 Billion KRW</strong> / Multi-Home <strong>900 Million KRW</strong>  
-> - <strong>Tax Assessed</strong> = Tax Base × Statutory Tax Rate (0.5% – 2.7%) - Duplicate Local Property Tax Credit - Elderly/Long-term Deductions (Up to 80%)
+Use official assessed values as of the June 1 assessment date. For individuals, subtract KRW 900 million per taxpayer or KRW 1.2 billion for a qualifying single-home household. Multiply the positive remainder by 60%. The marginal rates for three or more homes differ above a taxable base of KRW 1.2 billion.
 
 <ComprehensiveRealEstateTaxCalculator isEn={true} />
 
----
+For a KRW 1.6 billion home split 80/20, the larger share leaves a KRW 228 million tax base and the smaller share leaves zero. A qualifying spousal election puts the whole home under one taxpayer with a KRW 240 million base. Compare the property tax offset and any age and holding credits before choosing.
 
-## 3. [Verified Simulation] Annual Holding Tax Impact by Apartment Market Value
-
-Annual holding tax for single homeowners under the <strong>prior 1.2B KRW vs. revised 1.4B KRW deduction</strong> (assuming standard ~69% government assessment ratio):
-
-| Market Value (Est.) | Government Assessed Price | Prior Holding Tax (1.2B Deduction) | <strong>2026 Revised Holding Tax (1.4B Deduction)</strong> | <strong>Annual Cash Saved</strong> |
-|:---|:---:|:---:|:---:|:---:|
-| <strong>1.5 Billion KRW</strong> | ~1.03 Billion KRW | <strong>0 KRW</strong> | <strong>0 KRW (Full Exemption)</strong> | - |
-| <strong>1.8 Billion KRW</strong> | ~1.24 Billion KRW | ~120,000 KRW | <strong>0 KRW (100% Tax-Free! ⭐)</strong> | <strong>Save 120,000 KRW</strong> |
-| <strong>2.0 Billion KRW</strong> | ~1.38 Billion KRW | ~540,000 KRW | <strong>0 KRW (100% Tax-Free! ⭐)</strong> | <strong>Save 540,000 KRW</strong> |
-| <strong>2.5 Billion KRW</strong> | ~1.72 Billion KRW | ~1,780,000 KRW | <strong>~960,000 KRW</strong> | <strong>💰 Save 820,000 KRW / yr</strong> |
-| <strong>3.0 Billion KRW</strong> | ~2.07 Billion KRW | ~3,420,000 KRW | <strong>~2,280,000 KRW</strong> | <strong>🏆 Save 1,140,000 KRW / yr!</strong> |
-
-*Under the 1.4B KRW threshold, single homeowners in major Seoul residential districts with apartments valued up to 2.0 Billion KRW owe <strong>strictly 0 KRW</strong> in comprehensive holding taxes.*
-
----
-
-## 4. Spousal Joint Ownership vs. Single Ownership
-
-- <strong>Joint Ownership (50:50)</strong>: Each spouse receives a separate 900 Million KRW personal exemption, providing a <strong>combined 1.8 Billion KRW total deduction (equivalent to ~2.6 Billion KRW market value) at 0 KRW tax</strong>.
-- <strong>Single Ownership Election</strong>: If the property owner is aged 60+ or has held the home for &gt; 5 years, electing single-ownership special rules in September allows applying the <strong>1.4B KRW base deduction plus up to 80% elderly/long-term tax credits</strong>.
-
----
-
-## 5. Strategic Property Holding Guidelines
-
-<StepFlow steps={[
-  {
-    num: "1",
-    title: "Verify Public Assessed Price on realtyprice.kr Each April",
-    desc: "Confirm whether your property's assessed value sits below the 1.4B KRW baseline to anticipate zero tax status.",
-    icon: "🔍"
-  },
-  {
-    num: "2",
-    title: "Simulate Joint vs. Sole Ownership Special Filings in September",
-    desc: "Calculate if joint 1.8B deduction or single 1.4B deduction + 80% senior credit yields lower total net tax liability.",
-    icon: "⚖️"
-  },
-  {
-    num: "3",
-    title: "Fulfill Actual Residency Requirements for Capital Gains Shield",
-    desc: "Maintain actual residency in your primary home for 2+ years to secure up to 80% Long-Term Holding Special Deductions upon future sale.",
-    icon: "🏠"
-  }
-]} />
-
----
-
-## 6. Frequently Asked Questions (FAQ)
-
-### Q1. Can foreign residents claim the 1.4 Billion KRW single homeowner deduction?
-<strong>Yes.</strong> Foreign nationals holding an Alien Registration Card (ARC) who qualify as domestic tax residents and own a single residential home in South Korea for primary residence are <strong>fully entitled to the 1.4 Billion KRW base deduction</strong>.
-
-### Q2. Are inherited properties counted toward total property counts?
-Inherited residential properties are <strong>excluded from property count determinations for up to 5 years</strong>, preserving your single-homeowner 1.4B KRW base deduction and senior tax credits.
-
-### Q3. When is the Comprehensive Real Estate Holding Tax billed and due?
-Tax notices are dispatched by the National Tax Service in late November, with payment due annually between <strong>December 1st and December 15th</strong>.
+[Worked example in Korean](/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide)
