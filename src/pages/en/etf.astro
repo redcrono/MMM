@@ -1,11 +1,15 @@
 ---
+import { getPublishedPaths } from '../../lib/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EtfPortfolioSimulator from '../../components/EtfPortfolioSimulator.astro';
+
+const guidePath = '/blog/2026-isa-vs-pension-vs-irp-tax-saving-portfolio-comparison';
+const publishedPaths = await getPublishedPaths();
 ---
 
 <BaseLayout
   title="ETF Multi-Asset Portfolio & Dividend Compound Simulator | MegaMoneyMomentum (MMM)"
-  description="Interactive quantitative simulator for S&P 500 (VOO), Nasdaq 100 (QQQ), SCHD Dividend Growth, JEPI High Income, and K-ValueUp ETFs. Model asset allocation, DRIP compounding, and tax-deferred alpha."
+  description="Interactive quantitative simulator for S&P 500 (VOO), Nasdaq 100 (QQQ), SCHD Dividend Growth, JEPI High Income, and K-ValueUp ETFs. Model asset allocation, DRIP compounding, and distribution taxes."
 >
   <div class="container" style="padding: 1rem 0 4rem 0;">
     <!-- Interactive FinTech Tool -->
@@ -21,18 +25,13 @@ import EtfPortfolioSimulator from '../../components/EtfPortfolioSimulator.astro'
         </svg>
         Quantitative Backtesting Methodology & Guide
       </h3>
-      <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
-        This simulator models historical 20-to-30 year Compound Annual Growth Rates (CAGR), initial dividend yields, and dividend growth metrics with monthly dividend reinvestment (DRIP) and tax-efficient account structures.
-      </p>
-      <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; padding-left: 1.25rem; margin-bottom: 1.5rem;">
-        <li><strong>Core Broad-Market Indices (S&P 500 & Nasdaq 100)</strong>: Drives long-term capital appreciation (10.5% to 14.8% CAGR) by capturing global enterprise earnings expansion.</li>
-        <li><strong>Dividend Growth Compounding (SCHD)</strong>: Combines a 3.6% baseline yield with 7–10% annual dividend growth to compound Yield on Cost past 15%+ over 10–20 years.</li>
-        <li><strong>Tax Alpha (ISA / Pension Accounts)</strong>: Eliminates the standard 15.4% dividend tax drag, boosting final portfolio values by millions in statutory savings.</li>
-      </ul>
-      <div style="background: var(--primary-light); border-radius: var(--radius-md); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-        <span style="font-size: 0.875rem; font-weight: 700; color: var(--primary);">Explore Korea's new Productive Finance ISA tax-free benefits!</span>
-        <a href="/blog/en-2026-productive-finance-isa-guide-tax-exemption" style="font-size: 0.85rem; font-weight: 800; color: var(--primary); text-decoration: underline;">Read Productive ISA Guide ➔</a>
-      </div>
+      <p>The forward model uses weighted price changes and distributions. The annual scenario uses illustrative year-by-year price changes with distributions at year end. Both retain cash when reinvestment is off. General accounts show withholding only. Review other interest and dividends when checking the KRW 20M threshold.</p>
+      {publishedPaths.has(guidePath) && (
+        <div style="background: var(--primary-light); border-radius: var(--radius-md); padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+          <span style="font-size: 0.875rem; font-weight: 700; color: var(--primary);">Compare ISA and pension taxation.</span>
+          <a href={guidePath} style="font-size: 0.85rem; font-weight: 800; color: var(--primary); text-decoration: underline;">Read comparison in Korean ➔</a>
+        </div>
+      )}
     </div>
   </div>
 </BaseLayout>

@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
 
 export interface Props {
   title: string;
@@ -7,7 +7,6 @@ export interface Props {
   image?: string;
   articleDate?: Date;
   updatedDate?: Date;
-  articleAuthor?: string;
   category?: string;
   noindex?: boolean;
 }
@@ -28,7 +27,6 @@ const {
   image,
   articleDate,
   updatedDate,
-  articleAuthor,
   category,
   noindex = false,
 } = Astro.props;
@@ -90,7 +88,7 @@ const fullTitle =
     : `${title} | ${brandSuffix}`;
 
 const siteRoot = 'https://www.megamomo.co.kr';
-const allBlogSlugs = new Set((await getCollection('blog')).map((p) => p.slug));
+const allBlogSlugs = new Set((await getPublishedPosts()).map((p) => p.slug));
 
 let koUrl: string | null = `${siteRoot}${Astro.url.pathname}`;
 let enUrl: string | null = `${siteRoot}/en`;
@@ -155,11 +153,6 @@ const jsonLd = articleDate
       headline: title,
       description: description,
       image: [fullImageUrl],
-      author: {
-        '@type': 'Organization',
-        name: articleAuthor || (isEn ? 'MegaMoneyMomentum Editorial Team' : '메가머니모멘텀 금융데이터 리서치팀'),
-        url: isEn ? `${siteRoot}/en/about` : `${siteRoot}/about`,
-      },
       publisher: {
         '@type': 'Organization',
         name: isEn ? 'MegaMoneyMomentum (MMM)' : '메가머니모멘텀(MegaMoneyMomentum)',

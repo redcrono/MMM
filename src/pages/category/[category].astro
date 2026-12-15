@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../lib/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
     { slug: 'credit', name: '대출·신용관리', desc: '신용점수 올리기, 대환대출 플랫폼 비교, 소득공제 카드 황금비율' },
   ];
 
-  const allPosts = await getCollection('blog');
+  const allPosts = await getPublishedPosts();
 
   return categories.map((cat) => {
     const filteredPosts = allPosts

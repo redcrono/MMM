@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../lib/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TaxSavingsCalculator from '../../components/TaxSavingsCalculator.astro';
 
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedPosts();
 const enPosts = allPosts.filter(
   (p) => p.slug.startsWith('en-') || p.slug.startsWith('korea-') || p.slug.startsWith('open-') || p.slug.startsWith('best-korea-') || p.slug.includes('-expats') || p.slug.includes('-foreigners') || p.slug.includes('travel-cards')
 );
@@ -40,7 +40,7 @@ const categories = [
   {
     slug: 'wealth',
     name: 'Wealth & Investment',
-    desc: 'Productive Finance ISA, IRP Pensions, Treasury Bonds & High-Yield Banking',
+    desc: 'ISA, IRP Pensions, Treasury Bonds & High-Yield Banking',
     color: 'var(--accent-purple)',
     bg: 'var(--accent-purple-light)',
     iconPath: 'M23 6l-9.5 9.5-5-5L1 18 M17 6h6v6',
@@ -70,7 +70,7 @@ const specialHubs = [
   {
     href: '/en/ladder',
     name: 'Korea Wealth Ladder & Tax Check',
-    desc: 'BOK net worth percentile & missed statutory tax refunds diagnosis',
+    desc: 'Illustrative wealth brackets and pension tax credits',
     badge: '👑 VIRAL TOOL',
     color: 'var(--primary)',
     bg: 'var(--primary-light)',
@@ -97,7 +97,7 @@ const specialHubs = [
   {
     href: '/en/tools',
     name: 'Financial Calculators & Simulators',
-    desc: 'Tax refund simulators, DSR borrowing capacity, and daily compound interest APY',
+    desc: 'Pension tax credits, housing tax and illustrative portfolio returns',
     badge: 'TOOLS HUB',
     color: 'var(--primary)',
     bg: 'var(--primary-light)',
@@ -106,7 +106,7 @@ const specialHubs = [
   {
     href: '/en/qna',
     name: 'Financial Q&A Center',
-    desc: 'Top 20 expat tax, ETF, ISA, and bank loan FAQs with fact-checked answers',
+    desc: 'Questions on Korean tax, ETFs, ISAs and bank loans',
     badge: 'Q&A FAQ HUB',
     color: 'var(--accent-purple)',
     bg: 'var(--accent-purple-light)',
@@ -143,7 +143,7 @@ const specialHubs = [
       Demystified with <span class="text-gradient">Facts and Verified Data</span>.
     </h1>
     <p class="hero-desc">
-      Fact-checked by our data research team against official National Tax Service (NTS) and Financial Supervisory Service (FSS) standards to help expats and global investors protect and grow their wealth.
+      Explore guides to Korean taxes, banking and investments for international residents.
     </p>
   </section>
 

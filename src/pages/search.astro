@@ -1,8 +1,8 @@
 ---
-import { getCollection } from "astro:content";
+import { getPublishedPosts } from "../lib/blog";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const allPosts = await getCollection("blog");
+const allPosts = await getPublishedPosts();
 const searchIndex = allPosts.map((post) => ({
   title: post.data.title,
   description: post.data.description,

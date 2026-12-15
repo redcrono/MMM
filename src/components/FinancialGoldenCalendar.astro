@@ -1,12 +1,25 @@
 ---
+import { getPublishedGuides } from '../lib/blog';
+
 interface Props {
   isEn?: boolean;
 }
 
 const { isEn = false } = Astro.props;
+const guides = await getPublishedGuides({
+  refund: '/blog/2026-year-end-tax-settlement-preview-deduction-maximizer-guide',
+  isa: '/blog/2026-year-end-isa-account-20m-limit-carryover-tax-strategy',
+  incomeTax: '/blog/freelancer-comprehensive-income-tax',
+  taxReform: '/blog/2026-tax-reform-dividend-isa',
+  baseRate: '/blog/2026-jackson-hole-bok-interest-rate-dilemma',
+  realEstate: '/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide',
+  insurance: '/blog/health-insurance-ceiling-refund-2026',
+  stockTax: '/blog/overseas-stock-capital-gains-tax',
+  pension: '/blog/2026-irp-pension-savings-9m-year-end-checklist',
+});
 ---
 
-<div class="calendar-widget" id="financial-calendar-container">
+<div class="calendar-widget" id="financial-calendar-container" data-guides={JSON.stringify(guides)}>
   <!-- Widget Header -->
   <div class="widget-header">
     <div class="header-badge">
@@ -24,7 +37,7 @@ const { isEn = false } = Astro.props;
     <p class="widget-subtitle">
       {isEn 
         ? 'Live D-Day countdowns for tax filing cut-offs, policy subsidies, dividend tax exclusions, and BOK interest rate decisions.' 
-        : '종합소득세, 종부세 특례, 해외주식 250만 비과세 매도 컷오프, 한은 금통위 등 놓치면 안 되는 2026 핵심 금융 일정을 실시간 카운트다운합니다.'}
+        : '종합소득세, 종부세 특례, 해외주식 결제일 점검, 한은 금통위 등 놓치면 안 되는 2026 핵심 금융 일정을 실시간 카운트다운합니다.'}
     </p>
   </div>
 
@@ -48,6 +61,10 @@ const { isEn = false } = Astro.props;
 </div>
 
 <script>
+  const guides: Record<string, string | undefined> = JSON.parse(
+    document.getElementById('financial-calendar-container')?.dataset.guides ?? '{}'
+  );
+
   interface CalendarEvent {
     month: number;
     day: number;
@@ -59,7 +76,7 @@ const { isEn = false } = Astro.props;
     badgeEn: string;
     descKo: string;
     descEn: string;
-    link: string;
+    link?: string;
   }
 
   const EVENTS_2026: CalendarEvent[] = [
@@ -74,7 +91,7 @@ const { isEn = false } = Astro.props;
       badgeEn: 'Hometax',
       descKo: '소득·세액공제 증빙자료 일괄 조회 및 다운로드 개시',
       descEn: 'Official Hometax tax credit receipts available for download',
-      link: '/blog/2026-tax-refund-checklist-korea'
+      link: guides.refund
     },
     {
       month: 2,
@@ -87,7 +104,7 @@ const { isEn = false } = Astro.props;
       badgeEn: 'Tax Deadline',
       descKo: '누락된 월세 세액공제, 안경 구입비, 부양가족 공제 최종 회사 제출',
       descEn: 'Final corporate submission for rent tax credits and medical expenses',
-      link: '/blog/2026-tax-refund-checklist-korea'
+      link: guides.refund
     },
     {
       month: 3,
@@ -98,9 +115,9 @@ const { isEn = false } = Astro.props;
       type: 'tax',
       badgeKo: '자산관리',
       badgeEn: 'Wealth',
-      descKo: 'ISA 연간 2,000만 원(이월 한도 포함) 납입 및 분리과세 포트폴리오 구축',
-      descEn: 'Maximize annual 20M KRW tax-free ISA contribution allowance',
-      link: '/blog/2026-isa-account-benefits-drawbacks'
+      descKo: '연 2,000만 원과 이월 가능한 미납입 한도 확인 (총 1억 원)',
+      descEn: 'Check ISA contribution room including carryover',
+      link: guides.isa
     },
     {
       month: 5,
@@ -113,20 +130,20 @@ const { isEn = false } = Astro.props;
       badgeEn: 'Annual Filing',
       descKo: '프리랜서(3.3%), 부업 소득자, 금융소득 2,000만 초과자 종소세 확정신고 및 근로장려금(최대 330만 원) 신청',
       descEn: 'Annual statutory tax filing for freelancers and 3.3M KRW EITC subsidy claims',
-      link: '/blog/freelancer-comprehensive-income-tax'
+      link: guides.incomeTax
     },
     {
       month: 7,
       day: 25,
       year: 2026,
-      titleKo: '2026 기획재정부 세법개정안 발표',
-      titleEn: '2026 MOEF Tax Reform Bill Announcement',
+      titleKo: '하반기 세법 변경 사항 점검',
+      titleEn: 'Midyear tax review',
       type: 'tax',
       badgeKo: '세제개편',
       badgeEn: 'Tax Reform',
-      descKo: '고배당 분리과세, 종부세 14억 공제 등 하반기 국회 통과 예정 세법 가이드라인 확인',
+      descKo: '세법개정안과 실제 시행 법령을 구분해 적용 시점 확인',
       descEn: 'Government tax policy updates including dividend separate taxation',
-      link: '/blog/2026-tax-reform-dividend-isa'
+      link: guides.taxReform
     },
     {
       month: 8,
@@ -139,7 +156,7 @@ const { isEn = false } = Astro.props;
       badgeEn: 'Interest Rates',
       descKo: '하반기 주담대 6%대 고정금리 vs 변동금리 대환 타이밍 점검 및 파킹통장 금리 리밸런싱',
       descEn: 'Crucial interest rate inflection point for mortgage refinancing decisions',
-      link: '/blog/2026-jackson-hole-bok-interest-rate-dilemma'
+      link: guides.baseRate
     },
     {
       month: 9,
@@ -150,9 +167,9 @@ const { isEn = false } = Astro.props;
       type: 'tax',
       badgeKo: '종부세 특례',
       badgeEn: 'Property Tax',
-      descKo: '부부 공동명의 1주택자 특례(14억 기본공제) 및 임대주택 합산배제 신청 마감',
-      descEn: 'Deadline for 1.4B KRW single-homeowner property tax deduction special election',
-      link: '/blog/2026-comprehensive-real-estate-tax-reform'
+      descKo: '부부 공동명의 1주택자 특례(12억 원 기본공제) 및 임대주택 합산배제 신청 마감',
+      descEn: 'Deadline for 1.2B KRW single-homeowner property tax deduction special election',
+      link: guides.realEstate
     },
     {
       month: 11,
@@ -163,35 +180,35 @@ const { isEn = false } = Astro.props;
       type: 'subsidy',
       badgeKo: '건보료 방어',
       badgeEn: 'Health Insurance',
-      descKo: '연간 금융소득 2,000만 원 초과 시 피부양자 박탈 및 지역가입자 전환 보험료 폭탄 방어',
+      descKo: '피부양자 요건 검토 시 소득과 재산 기준을 함께 확인하세요.',
       descEn: 'Review passive income thresholds to prevent health insurance dependent disqualification',
-      link: '/blog/health-insurance-ceiling-refund-2026'
+      link: guides.insurance
     },
     {
       month: 12,
       day: 28,
       year: 2026,
-      titleKo: '해외주식 250만 원 비과세 매도 결제 컷오프',
-      titleEn: 'Overseas Stock 2.5M Tax Exemption Cut-Off',
+      titleKo: '해외주식 연말 결제일 점검',
+      titleEn: 'Check overseas stock settlement dates',
       type: 'tax',
       badgeKo: '양도세 절세',
       badgeEn: 'Capital Gains',
-      descKo: '미국 주식 연간 250만 원 기본공제 활용을 위한 D+2일 결제일 기준 최종 매도 시한',
-      descEn: 'Final trade settlement execution date to lock in annual 2.5M KRW capital gains exemption',
-      link: '/blog/overseas-stock-capital-gains-tax'
+      descKo: '250만 원 기본공제와 손익통산을 검토할 때 시장별 휴장일과 증권사 결제 일정 확인',
+      descEn: 'Check market holidays and broker settlement schedules for the current tax year',
+      link: guides.stockTax
     },
     {
       month: 12,
       day: 31,
       year: 2026,
-      titleKo: '연금저축/IRP 연 900만 세액공제 최종 입금 마감',
-      titleEn: 'Final IRP / Pension Tax Credit Deposit Deadline',
+      titleKo: '연금계좌 세액공제 납입 내역 점검',
+      titleEn: 'Check annual pension contributions',
       type: 'tax',
       badgeKo: '연말정산 마감',
       badgeEn: 'IRP Deadline',
-      descKo: '최대 148.5만 원 환급을 받기 위한 IRP 및 연금저축 펀드 2026년도 최종 납입 시한',
-      descEn: 'Final statutory deadline to deposit up to 9M KRW for maximum 1.485M KRW tax refund',
-      link: '/blog/irp-vs-pension-savings-comparison'
+      descKo: '세액공제 대상은 연금저축 600만 원, IRP 등과 합산 900만 원까지입니다. 금융사별 입금 마감 시간은 미리 확인하세요.',
+      descEn: 'Check provider cutoffs in advance. Pension savings qualify up to KRW 6M and combined contributions up to KRW 9M.',
+      link: guides.pension
     }
   ];
 
@@ -232,10 +249,12 @@ const { isEn = false } = Astro.props;
           </div>
           <div class="urgent-right">
             <div class="dday-hero-badge">${next.dday.text}</div>
-            <a href="${next.ev.link}" class="btn btn-primary urgent-btn">
-              <span>대응 가이드 보기</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+            ${next.ev.link ? `
+              <a href="${next.ev.link}" class="btn btn-primary urgent-btn">
+                <span>대응 가이드 보기</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            ` : ''}
           </div>
         </div>
       `;
@@ -262,10 +281,12 @@ const { isEn = false } = Astro.props;
 
             <p class="te-desc">${ev.descKo}</p>
 
-            <a href="${ev.link}" class="te-link">
-              <span>상세 실무 가이드</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+            ${ev.link ? `
+              <a href="${ev.link}" class="te-link">
+                <span>상세 실무 가이드</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            ` : ''}
           </div>
         `;
       }).join('');

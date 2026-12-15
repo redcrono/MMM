@@ -30,7 +30,6 @@ pubDate: ${today}
 category: "${category}"
 categoryName: "${categoryName}"
 tags: ["금융", "재테크", "절세"]
-author: "메가머니모멘텀 금융데이터 리서치팀"
 featured: false
 readingTime: "5분"
 officialSources:
@@ -76,7 +75,7 @@ import StepFlow from '../../components/StepFlow.astro';
 
 ---
 
-## 3. 에디터의 실전 주의사항 & 꿀팁
+## 3. 신청 전 확인할 사항
 
 - **체크포인트 1:** 신청 기한을 넘기면 소급 적용이 불가능하므로 사전에 알림을 설정해 두세요.
 - **체크포인트 2:** 본인 명의 계좌번호가 정확히 입력되었는지 확인하세요.
@@ -84,8 +83,7 @@ import StepFlow from '../../components/StepFlow.astro';
 ---
 
 > 🔗 **함께 읽으면 좋은 연관 가이드**:
-> - [2026 연말정산 소득공제·세액공제 최대 환급 전략](/blog/2026-tax-refund-checklist)
-> - [2026 중개형 ISA 계좌 비과세 혜택 총정리](/blog/2026-isa-account-benefits-drawbacks)
+> - [연말정산 미리보기와 카드·월세·연금 공제 점검법](/blog/2026-year-end-tax-settlement-preview-deduction-maximizer-guide)
 `;
 
 const targetDir = path.join(__dirname, '..', 'src', 'content', 'blog');

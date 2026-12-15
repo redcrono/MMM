@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../../../lib/blog';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -13,7 +13,7 @@ export async function getStaticPaths() {
     { slug: 'expats', name: 'Living & Expats in Korea', desc: 'Essential banking, health insurance refunds, transit cards, and tax guides for foreigners in Korea' },
   ];
 
-  const allPosts = await getCollection('blog');
+  const allPosts = await getPublishedPosts();
 
   return categories.map((cat) => {
     const filteredPosts = allPosts

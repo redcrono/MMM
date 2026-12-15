@@ -1,9 +1,9 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts } from '../lib/blog';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import ArticleHeroBanner from '../components/ArticleHeroBanner.astro';
-import AuthorBio from '../components/AuthorBio.astro';
 import FinancialDisclaimer from '../components/FinancialDisclaimer.astro';
 import OfficialSourceBadge from '../components/OfficialSourceBadge.astro';
 
@@ -13,7 +13,7 @@ export interface Props {
 }
 
 const { post, headings } = Astro.props;
-const { title, description, pubDate, updatedDate, category, categoryName, author, officialSources, readingTime, tags, heroImage } = post.data;
+const { title, description, pubDate, updatedDate, category, categoryName, officialSources, readingTime, tags, heroImage } = post.data;
 
 const isEnPost = (slug: string) =>
   slug.startsWith('en-') ||
@@ -35,7 +35,7 @@ const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'ko-KR', {
 const badgeClass = `badge-${category}`;
 
 // Fetch Related Posts (Same language + Same category prioritized)
-const allPosts = await getCollection('blog');
+const allPosts = await getPublishedPosts();
 const sameLangPosts = allPosts.filter((p) => p.slug !== post.slug && isEnPost(p.slug) === isEn);
 const sameCategoryPosts = sameLangPosts
   .filter((p) => p.data.category === category)
@@ -52,7 +52,6 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
   image={heroImage}
   articleDate={pubDate}
   updatedDate={updatedDate}
-  articleAuthor={author}
   category={category}
   lang={isEn ? 'en' : 'ko'}
 >
@@ -71,13 +70,6 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
       </div>
       <h1 class="article-title">{title}</h1>
       <div class="article-meta-bar">
-        <div style="display: flex; align-items: center; gap: 0.4rem;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20h9"></path>
-            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-          </svg>
-          <span>{isEn ? "Author: " : "작성: "}<strong>{author}</strong></span>
-        </div>
         <div style="display: flex; align-items: center; gap: 0.4rem;">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -179,9 +171,6 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
         </section>
       )
     }
-
-    <!-- Author Profile Card (E-E-A-T) -->
-    <AuthorBio authorName={author} isEn={isEn} />
 
     <!-- YMYL Financial Legal Disclaimer -->
     <FinancialDisclaimer isEn={isEn} />
