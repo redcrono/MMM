@@ -352,7 +352,6 @@ for kr_slug, data in kr_to_en.items():
         f'category: "{data["category"]}"',
         f'categoryName: "{data["catName"]}"',
         f'tags: {tags_str}',
-        'author: "MegaMoneyMomentum Global Editorial Team"',
         'featured: false',
         'readingTime: "6 min"',
         'officialSources:',

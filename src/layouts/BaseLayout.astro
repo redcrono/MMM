@@ -10,7 +10,6 @@ export interface Props {
   image?: string;
   articleDate?: Date;
   updatedDate?: Date;
-  articleAuthor?: string;
   category?: string;
   lang?: string;
   noindex?: boolean;
@@ -33,7 +32,6 @@ const {
   image,
   articleDate,
   updatedDate,
-  articleAuthor,
   category,
   lang = autoIsEn ? 'en' : 'ko',
   noindex = false,
@@ -49,7 +47,6 @@ const {
       image={image}
       articleDate={articleDate}
       updatedDate={updatedDate}
-      articleAuthor={articleAuthor}
       category={category}
       noindex={noindex}
     />
