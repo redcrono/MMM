@@ -1,140 +1,72 @@
 ---
-title: "S&P500 vs 나스닥100 ETF 20년 복리 투자 시뮬레이션: 워렌 버핏의 인덱스 투자법"
-description: "미국 대표 지수 S&P500(VOO)과 혁신 기술주 나스닥100(QQQ)의 20년간 실제 백테스팅 데이터 분석. CAGR, MDD, 샤프지수 비교, 월 50만원 20년 적립 복리 시뮬레이션, 연금저축·ISA 세후 수익 극대화 전략 총정리."
+title: "S&P 500과 나스닥 100을 함께 사면 얼마나 겹칠까? 월 50만 원 적립 계산"
+description: "두 지수의 편입 기준과 종목별 비중을 비교하고, 월말 50만 원씩 20년간 적립한 결과를 네 가지 가정으로 계산합니다. 같은 수익률이라도 하락 시점에 따라 잔액이 달라지는 이유도 살펴봅니다."
 pubDate: 2026-04-08
+updatedDate: 2026-12-15
 category: "stocks"
 categoryName: "주식·ETF 투자"
-tags: ["SP500", "나스닥100", "미국ETF", "장기투자", "복리효과", "연금저축ETF", "ISA계좌", "인덱스펀드"]
+tags: ["S&P500", "나스닥100", "미국ETF", "중복투자", "적립식투자", "복리계산"]
 author: "메가머니모멘텀 금융데이터 리서치팀"
 featured: true
-readingTime: "8분"
+readingTime: "4분"
 heroImage: "/images/covered_call_tax_hero.jpg"
 officialSources:
-  - name: "S&P Dow Jones Indices 공식 지수 팩트시트"
-    url: "https://www.spglobal.com"
-  - name: "Nasdaq Indexes 공식 데이터 포털"
-    url: "https://indexes.nasdaq.com"
-  - name: "금융투자협회 전자공시서비스 (ETF 총보수 및 기타비용 공시)"
-    url: "https://dis.kofia.or.kr"
+  - name: "S&P Dow Jones Indices 미국 주가지수 산출 방법과 구성 기업 선정 기준"
+    url: "https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf#page=5"
+  - name: "Nasdaq 나스닥 100 지수 개요와 가중 방식"
+    url: "https://indexes.nasdaq.com/Index/Overview/NDX"
+  - name: "Nasdaq 나스닥 100 편입 요건과 업종 분류"
+    url: "https://indexes.nasdaq.com/docs/Methodology_NDX.pdf"
 ---
 
-import InfographicCard from '../../components/InfographicCard.astro';
-import StepFlow from '../../components/StepFlow.astro';
+S&P 500 ETF에 매달 25만 원, 나스닥 100 ETF에 25만 원을 넣으면 몇 개 기업에 투자하게 될까요? 두 지수에 모두 포함된 기업은 한 번만 세어야 합니다. 반대로 **특정 기업에 얼마를 투자했는지** 알고 싶다면 두 ETF를 통해 산 금액을 더해야 합니다.
 
-워렌 버핏이 자신의 유언장에 <strong>"내 유산의 90%는 S&P500 인덱스 펀드에 투자하라"</strong>고 남겼을 정도로, 미국 대표 지수 인덱스 펀드는 월스트리트 전문가들조차 장기적으로 이기지 못하는 전 세계 최강의 자산 증식 수단입니다.
+## 두 지수에서 같은 기업을 찾는 법
 
-미국 시장 전체의 우량 기업 500개를 고르게 담은 <strong>S&P500 지수</strong>와 빅테크·혁신 기술주 중심의 <strong>나스닥100 지수</strong> 중 어떤 종목을 어떤 비중으로 적립해야 내 자산이 가장 빠르고 안전하게 불어날까요?
+[S&P 500 산출 방법론](https://www.spglobal.com/spdji/en/documents/methodologies/methodology-sp-us-indices.pdf#page=5)에 따르면 지수위원회는 미국 대형주 중 편입 요건을 충족하는 기업을 대상으로 업종 구성 등을 고려해 500개 기업을 선정합니다. 비중을 정할 때는 시장에서 유통 가능한 주식 수를 반영한 시가총액을 씁니다. 따라서 한 기업에 돌아가는 투자금은 모두 똑같이 500분의 1이 되지 않습니다.
 
-본 마스터 가이드에서는 2004년부터 2026년까지의 실제 20년 백테스팅 데이터, 연평균 복리수익률(CAGR), 최대 낙폭(MDD), 그리고 연금저축/ISA 절세계좌에서 세후 수익률을 극대화하는 포트폴리오를 총정리합니다.
+[나스닥 100](https://indexes.nasdaq.com/Index/Overview/NDX)은 나스닥에 상장된 대형 비금융 기업 100곳으로 구성됩니다. 시가총액을 기초로 비중을 조정하는 방식입니다. [편입 규정의 업종 요건](https://indexes.nasdaq.com/docs/Methodology_NDX.pdf)은 산업분류 기준인 ICB상 금융업을 제외합니다. 기술 기업으로만 한정하는 규정은 없습니다.
 
----
+두 ETF의 운용사에서 **같은 기준일의 전체 보유 내역**을 열어 보세요. 주식을 직접 보유하는 상품이라면 먼저 같은 회사가 발행한 여러 종류의 주식을 회사별로 합칩니다. 상위 10개 목록만 비교하면 한쪽에서 11위인 회사는 놓칠 수 있습니다.
 
-## 1. S&P500 vs 나스닥100 핵심 구조 및 지표 비교
+가령 A사의 비중이 첫 번째 ETF에서 6%, 두 번째 ETF에서 10%라고 가정하겠습니다. 아래 비중은 계산용 예시입니다.
 
-<InfographicCard title="S&P500 (VOO/SPLG) vs 나스닥100 (QQQ/QQQM) 핵심 지표 비교" type="primary" subtitle="20년 장기 백테스팅 실측 데이터 기준">
-  <div style="overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
-      <thead>
-        <tr style="background: var(--primary-light);">
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">비교 지표</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">S&P500 지수</th>
-          <th style="padding: 0.75rem; border: 1px solid var(--border-color); text-align: left;">나스닥100 지수</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">추종 대상</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">미국 시총 상위 500대 우량 기업</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">나스닥 상장 비금융 상위 100개 혁신 기업</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">섹터 분산도</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">IT(31%), 금융(13%), 헬스케어(12%), 소비재(10%), 에너지(4%) 등 균형 분산</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: #ef4444; font-weight: 700;">기술주(IT·통신) 비중 55% 이상 집중</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">20년 연평균 수익률 (CAGR)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: var(--primary); font-weight: 700;">연평균 약 10.5% ~ 11.2%</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: var(--secondary); font-weight: 700;">연평균 약 15.8% ~ 17.1%</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">최대 낙폭 (MDD)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">-50.8% (2008 금융위기)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); color: #ef4444;">-81.1% (닷컴버블), -33% (2022 긴축)</td>
-        </tr>
-        <tr>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color); font-weight: 700;">샤프 지수 (위험대비 보상)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">0.68 (안정적 심리 유지)</td>
-          <td style="padding: 0.75rem; border: 1px solid var(--border-color);">0.82 (높은 변동성 감수 시 고보상)</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</InfographicCard>
+- 새로 넣는 50만 원 중 A사 몫은 `25만 원 × 6% + 25만 원 × 10% = 4만 원`으로 **8%**입니다.
+- 기존 잔액이 각각 900만 원과 100만 원이면 납입 전 A사 몫은 `900만 원 × 6% + 100만 원 × 10% = 64만 원`으로 **6.4%**입니다.
 
----
+새 납입금을 반씩 나눠도 기존 자산의 비중은 다릅니다. 납입 직후 가격이 그대로라면 전체 1,050만 원 중 A사 몫은 68만 원으로 약 6.48%입니다.
 
-## 2. [복리 시뮬레이션] 월 50만 원 적립식 20년 장기 투자 결과
+## 월말에 50만 원씩 넣으면 20년 뒤 얼마일까?
 
-매월 50만 원(연 600만 원)을 20년간 총 1억 2,000만 원 적립했을 때의 배당 재투자 복리 결과입니다:
+아래 네 열은 **각각 임의의 연간 유효수익률을 일정하게 유지한 경우**입니다. 어느 열도 특정 지수의 과거 실적이나 예상 수익률을 뜻하지 않습니다. 초기 잔액은 0원이고 분배금을 포함한 수익은 재투자합니다. 환율 변동, 세금, 비용과 물가 변화는 제외했습니다.
 
-| 적립 기간 | 총 투입 원금 | S&P500 복리 자산 (연 10.5%) | <strong>나스닥100 복리 자산 (연 15.5%)</strong> |
-|:---|:---:|:---:|:---:|
-| <strong>5년 차</strong> | 3,000만 원 | 약 3,950만 원 | <strong>약 4,520만 원</strong> |
-| <strong>10년 차</strong> | 6,000만 원 | 약 1억 0,400만 원 | <strong>약 1억 4,300만 원</strong> |
-| <strong>15년 차</strong> | 9,000만 원 | 약 2억 1,000만 원 | <strong>약 3억 5,600만 원</strong> |
-| <strong>20년 차 최종</strong> | <strong>1억 2,000만 원</strong> | <strong>약 3억 8,500만 원 (원금 3.2배)</strong> | <strong>💰 약 8억 1,200만 원 (원금 6.8배!)</strong> |
+| 납입 기간 | 원금 | 연 −3% | 연 5% | 연 10.5% | 연 15.5% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5년 | 3,000 | 2,786 | 3,391 | 3,875 | 4,368 |
+| 10년 | 6,000 | 5,179 | 7,718 | 10,258 | 13,347 |
+| 15년 | 9,000 | 7,234 | 13,241 | 20,773 | 31,803 |
+| 20년 | 12,000 | 8,998 | 20,290 | 38,098 | 69,739 |
 
-*20년 차에 이르면 나스닥100의 최종 자산 가치가 S&P500 대비 2배 이상 벌어집니다. 다만, 나스닥100은 하락장에서 -30% 이상의 큰 폭락을 견뎌내야 하므로 멘탈 관리가 필수적입니다.*
+단위는 만 원입니다. 매월 계산 중에는 반올림하지 않고 표에 표시할 때만 만 원 단위로 반올림했습니다.
 
----
+### 스프레드시트에서 검산하기
 
-## 3. 국내 상장 미국 ETF 실질 총보수(기타비용) 팩트체크
+연간 유효수익률을 `R`, 납입 횟수를 `n`이라고 두면 월 수익률은 `r = (1 + R)^(1/12) − 1`입니다. 12개월 복리로 쌓았을 때 원래 연 수익률이 되도록 환산합니다. 매월 말에 낸 돈은 다음 달부터 수익이 붙습니다.
 
-금융투자협회 공시 기준 국내 상장 미국 대표 ETF의 <strong>'표기 보수'</strong>와 매매중개수수료 등이 포함된 <strong>'실제 총부담비용(TER + 기타비용)'</strong>입니다:
+1. 매달 전월 잔액에 `(1 + r)`을 곱하고 500,000원을 더합니다. 20년이면 240번 반복합니다.
+2. 한 번에 계산하려면 `500000 × ((1 + r)^n − 1) / r`을 씁니다. 수익률이 0%라면 납입액에 횟수만 곱합니다.
 
-| ETF 명칭 | 종목코드 | 표기 운용보수 | 실제 총부담비용율 (실질 연 수수료) |
-|:---|:---:|:---:|:---:|
-| <strong>TIGER 미국S&P500</strong> | 360750 | 연 0.07% | <strong>연 약 0.12% ~ 0.15% (매우 양호)</strong> |
-| <strong>ACE 미국S&P500</strong> | 360200 | 연 0.07% | <strong>연 약 0.13% ~ 0.16%</strong> |
-| <strong>ACE 미국나스닥100</strong> | 367380 | 연 0.07% | <strong>연 약 0.14% ~ 0.17% (대표 추천 ⭐)</strong> |
-| <strong>TIGER 미국나스닥100</strong> | 133690 | 연 0.07% | <strong>연 약 0.15% ~ 0.18%</strong> |
-| <strong>SOL 미국배당다우존스</strong> | 446720 | 연 0.05% | <strong>연 약 0.12% ~ 0.16% (월배당 특화)</strong> |
+예를 들어 `=FV((1+10.5%)^(1/12)-1,240,-500000,0,0)`을 입력하면 원 단위 반올림 결과가 **380,976,434원**입니다. 수익률만 15.5%로 바꾸면 **697,392,861원**입니다. 마지막 인수 0은 월말 납입을 뜻합니다.
 
----
+## 하락이 처음에 올 때와 마지막에 올 때
 
-## 4. 직장인을 위한 생애주기별 자산 배분 황금 포트폴리오
+실제 적립 결과가 일정 수익률 표와 얼마나 달라질 수 있는지 두 달만 떼어 보겠습니다. 첫 달 말과 둘째 달 말에 각각 50만 원씩 냅니다.
 
-<StepFlow steps={[
-  {
-    num: "1",
-    title: "2030 사회초년생 (공격 성장형)",
-    desc: "나스닥100 60% + S&P500 40% (20년 이상의 긴 투자 시계를 바탕으로 변동성을 기회로 삼아 최대 복리 추구).",
-    icon: "🚀"
-  },
-  {
-    num: "2",
-    title: "40대 경제 중심기 (균형 성장형)",
-    desc: "S&P500 50% + 나스닥100 30% + SCHD(미국배당다우존스) 20% (성장성과 현금흐름의 완벽한 조화).",
-    icon: "⚖️"
-  },
-  {
-    num: "3",
-    title: "5060 은퇴 준비기 (안정 현금흐름형)",
-    desc: "S&P500 40% + SCHD 30% + 미국 30년 국채/예금 30% (MDD 방어 및 배당금 수령 파이프라인 완성).",
-    icon: "🛡️"
-  }
-]} />
+| 월별 수익률 순서 | 첫 달 말 잔액 | 둘째 달 납입 직후 |
+| --- | ---: | ---: |
+| −20% 후 +25% | 50만 원 | 50만 원 × 1.25 + 50만 원 = 112만 5,000원 |
+| +25% 후 −20% | 50만 원 | 50만 원 × 0.8 + 50만 원 = 90만 원 |
 
----
+두 경우 모두 지수는 출발점으로 돌아옵니다. `0.8 × 1.25 = 1`이기 때문입니다. 하지만 첫 달에는 아직 투자금이 없고 둘째 달에만 50만 원이 시장에 노출돼 잔액 차이가 22만 5,000원입니다. 돈을 쓸 시점을 정해 뒀다면 그 직전에 하락했을 때 부족해질 금액도 계산해 보세요.
 
-## 5. 자주 묻는 질문 (FAQ 3선)
-
-### Q1. 환노출형(기본)과 환헤지형(H) 중 장기 투자에 무엇이 유리한가요?
-<strong>환노출형(종목명 뒤에 H가 없는 기본형)이 압도적으로 유리합니다.</strong> 경제 위기나 미국 증시 폭락 시 원/달러 환율이 급등(달러 강세)하면서 원화 환산 자산 가치를 강력하게 방어해 주는 <strong>'환율 쿠션 효과'</strong>가 작동하기 때문입니다.
-
-### Q2. 매수 주기는 매일, 매주, 매월 중 언제가 가장 좋은가요?
-20년 백테스팅 결과, <strong>월급날 매월 1회 정기 매수하는 것과 매일 분할 매수하는 것 사이의 최종 수익률 차이는 0.2% 미만</strong>으로 유의미하지 않았습니다. 복잡하게 쪼갤 필요 없이 월급날 정해진 날짜에 자동 매수를 걸어두는 것이 심리적으로 가장 편안합니다.
-
-### Q3. 일반 주식계좌 vs 연금저축/ISA 계좌 세후 수익 차이는 얼마나 나나요?
-일반 계좌는 매매차익과 배당에 매번 15.4% ~ 22% 세금을 떼여 복리 효과가 깎이지만, <strong>연금저축/ISA에서 굴리면 과세이연되어 세전 원금 전체가 굴러가므로 20년 뒤 최종 수령액이 1억 원 이상 차이</strong>납니다.
+세후 금액을 따질 때는 거래 방식에 맞춰 [해외주식 직접투자의 연간 손익 계산](/blog/overseas-stock-capital-gains-tax)과 [중개형 ISA의 납입한도와 해지 시 정산](/blog/2026-year-end-isa-account-20m-limit-carryover-tax-strategy)을 구분해 보세요.
