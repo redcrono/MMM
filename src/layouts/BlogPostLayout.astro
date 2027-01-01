@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import type { CollectionEntry } from 'astro:content';
 import { getPublishedPosts } from '../lib/blog';
 import BaseLayout from './BaseLayout.astro';
@@ -13,7 +14,13 @@ export interface Props {
 }
 
 const { post, headings } = Astro.props;
-const { title, description, pubDate, updatedDate, category, categoryName, officialSources, readingTime, tags, heroImage } = post.data;
+const { title, description, pubDate, updatedDate, category, categoryName, officialSources, readingTime, tags } = post.data;
+
+// Prefer a slug-specific asset as soon as it is delivered. Use the same
+// resolved path for the visible banner, social previews and structured data.
+const heroImage = ['webp', 'jpg', 'png']
+  .map(ext => `/images/articles/${post.slug}.${ext}`)
+  .find(path => existsSync(`public${path}`)) ?? post.data.heroImage;
 
 const isEnPost = (slug: string) =>
   slug.startsWith('en-') ||
@@ -26,7 +33,7 @@ const isEnPost = (slug: string) =>
 
 const isEn = isEnPost(post.slug);
 
-const formattedDate = new Intl.DateTimeFormat(isEn ? 'en-US' : 'ko-KR', {
+const formattedDate = pubDate && new Intl.DateTimeFormat(isEn ? 'en-US' : 'ko-KR', {
   year: 'numeric',
   month: isEn ? 'short' : 'long',
   day: 'numeric',
@@ -37,12 +44,8 @@ const badgeClass = `badge-${category}`;
 // Fetch Related Posts (Same language + Same category prioritized)
 const allPosts = await getPublishedPosts();
 const sameLangPosts = allPosts.filter((p) => p.slug !== post.slug && isEnPost(p.slug) === isEn);
-const sameCategoryPosts = sameLangPosts
-  .filter((p) => p.data.category === category)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const otherCategoryPosts = sameLangPosts
-  .filter((p) => p.data.category !== category)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const sameCategoryPosts = sameLangPosts.filter((p) => p.data.category === category);
+const otherCategoryPosts = sameLangPosts.filter((p) => p.data.category !== category);
 const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
 ---
 
@@ -70,15 +73,17 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
       </div>
       <h1 class="article-title">{title}</h1>
       <div class="article-meta-bar">
-        <div style="display: flex; align-items: center; gap: 0.4rem;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span>{isEn ? "Published: " : "발행: "}<time datetime={pubDate.toISOString()}>{formattedDate}</time></span>
-        </div>
+        {pubDate && (
+          <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>{isEn ? "Published: " : "발행: "}<time datetime={pubDate.toISOString()}>{formattedDate}</time></span>
+          </div>
+        )}
         {
           updatedDate && (
             <div style="display: flex; align-items: center; gap: 0.4rem; color: var(--secondary);">
@@ -94,7 +99,7 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
       </div>
     </header>
 
-    <!-- Article Hero Banner (Custom Image or 7-Category Theme Master Banner) -->
+    <!-- Article Hero Banner (Article image) -->
     <ArticleHeroBanner
       category={category}
       categoryName={categoryName}
@@ -131,12 +136,12 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
     {
       relatedPosts.length > 0 && (
         <section
-          aria-label={isEn ? "Related Financial Guides" : "함께 읽으면 돈이 되는 연관 리포트"}
+          aria-label={isEn ? "Related Financial Guides" : "관련 글"}
           style="margin: 2.5rem 0; padding-top: 2rem; border-top: 1px solid var(--border-color);"
         >
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.15rem;">
             <h3 style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--text-main);">
-              {isEn ? "📚 Related Deep-Dive Guides" : "📚 함께 읽으면 돈이 되는 연관 심층 리포트"}
+              {isEn ? "📚 Related Deep-Dive Guides" : "📚 관련 글"}
             </h3>
             <a
               href={isEn ? `/en/category/${category}` : `/category/${category}`}
@@ -159,7 +164,7 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
                     {rel.data.title}
                   </h4>
                   <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                    {rel.data.description}
+                    {rel.data.cardDescription ?? rel.data.description}
                   </p>
                 </div>
                 <div style="margin-top: 0.85rem; font-size: 0.78rem; font-weight: 700; color: var(--primary);">
@@ -172,7 +177,7 @@ const relatedPosts = [...sameCategoryPosts, ...otherCategoryPosts].slice(0, 3);
       )
     }
 
-    <!-- YMYL Financial Legal Disclaimer -->
+    <!-- Financial Legal Disclaimer -->
     <FinancialDisclaimer isEn={isEn} />
   </article>
 </BaseLayout>

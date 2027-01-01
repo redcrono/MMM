@@ -5,14 +5,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const publishedPaths = await getPublishedPaths();
 const qnaCategories = [
   {
-    category: '세무·절세',
+    category: '세금·연말정산',
     badge: 'badge-tax',
     items: [
       {
-        q: '가족 간 2억 1,700만 원 무이자 차용증을 작성할 때 반드시 공증을 받아야 하나요?',
-        a: '공증이 법적 필수는 아니지만, 국세청 세무조사 시 자금 대여의 진실성을 소급 인정받기 위해 우체국 내용증명(확정일자)이나 공증을 받아두는 것이 절대적으로 안전합니다. 상증세법 제41조의4에 따라 무이자 차용 한도는 최대 2억 1,700만 원(연 이자 1,000만 원 미만 비과세)입니다.',
+        q: '가족에게 무이자로 빌린 돈은 차용증만 있으면 증여세를 내지 않나요?',
+        a: '먼저 실제 대여인지 판단합니다. 차용증이나 공증만으로는 충분하지 않습니다. 상환 약정, 갚을 능력, 계좌이체와 실제 원금 상환 내역을 남겨 두세요. 상속세 및 증여세법 제41조의4는 적정 이자에서 실제 지급한 이자를 뺀 이익을 따로 계산합니다. 그 이익이 1천만 원 미만이면 이 규정의 과세 대상에서 제외되며 1년 이상 대여하면 매년 다시 계산합니다. 원금에 일률적인 증여세 면제 한도가 생기는 것은 아닙니다.',
+        sources: [
+          { name: '상속세 및 증여세법 제41조의4', url: 'https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1027435075' },
+          { name: '같은 법 시행령 제31조의4', url: 'https://www.law.go.kr/LSW/lsLinkProc.do?joNo=003104&lsClsCd=L&lsNm=%EC%83%81%EC%86%8D%EC%84%B8+%EB%B0%8F+%EC%A6%9D%EC%97%AC%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11' },
+        ],
         link: '/blog/family-loan-agreement-gift-tax',
-        linkText: '가족 간 차용증 작성법 및 2.17억 무이자 가이드 읽기'
+        linkText: '가족 간 차용증 작성법 및 상환 증빙 가이드 읽기'
       },
       {
         q: '프리랜서 3.3% 사업소득자는 단순경비율과 기준경비율 중 어느 것이 유리한가요?',
@@ -25,35 +29,17 @@ const qnaCategories = [
         a: '공시가격 기준입니다. 일반 개인은 인당 9억 원, 요건을 충족한 1세대 1주택자는 12억 원을 공제합니다. 부부 공동명의는 각자 지분별 과세와 1주택 특례 적용 결과를 비교하세요.',
         link: '/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide',
         linkText: '부부 공동명의 종부세 계산 사례와 계산기'
-      }
-    ]
-  },
-  {
-    category: '주식·ETF 투자',
-    badge: 'badge-stocks',
-    items: [
+      },
       {
         q: '해외주식 250만 원 양도세 기본공제는 매년 12월 언제까지 팔아야 인정되나요?',
         a: '일반적인 미국 주식은 체결 다음 영업일에 결제됩니다. 연말 휴장일과 증권사별 결제 일정을 확인하세요.',
         link: '/blog/overseas-stock-capital-gains-tax',
         linkText: '해외주식 250만원 공제 및 손익통산 가이드 읽기'
-      },
-      {
-        q: 'QQQ와 QQQM의 투자 비용은 어떻게 비교하나요?',
-        a: '같은 지수를 추종하더라도 총보수와 거래량, 매수·매도 호가 차이에 따라 비용이 달라집니다. 투자 금액과 거래 횟수를 기준으로 두 상품의 최신 공시를 비교하세요.',
-        link: '/blog/us-etf-qqqm-vs-qqq-difference',
-        linkText: 'QQQ vs QQQM 수수료 비교 및 20년 복리 시뮬레이션 읽기'
-      },
-      {
-        q: 'SCHD와 JEPI 중 30대 직장인에게 적합한 배당 ETF는 무엇인가요?',
-        a: '분배금을 재투자할지 생활비로 쓸지부터 정하세요. 분배 주기와 옵션 전략에 따라 수익 구조가 달라지며 두 상품 모두 분배금이 줄거나 원금 손실이 날 수 있습니다.',
-        link: '/blog/schd-vs-jepi-monthly-dividend-comparison',
-        linkText: 'SCHD와 JEPI의 분배금과 투자 전략 비교'
       }
     ]
   },
   {
-    category: '자산관리·ISA',
+    category: '절세계좌·연금',
     badge: 'badge-wealth',
     items: [
       {
@@ -67,11 +53,17 @@ const qnaCategories = [
         a: '해지할 때 계좌의 과세 대상 순소득에서 일반형 200만 원, 서민형·농어민형 400만 원까지 비과세합니다. 초과분은 지방세 포함 9.9% 분리과세합니다.',
         link: '/blog/2026-isa-vs-pension-vs-irp-tax-saving-portfolio-comparison',
         linkText: 'ISA와 연금계좌의 세금 계산 비교'
+      },
+      {
+        q: '청년도약계좌를 3년 만에 해지하면 정부기여금을 받을 수 있나요?',
+        a: '유지 기간과 해지 사유에 따라 정부기여금과 비과세 적용이 달라질 수 있습니다. 가입 은행에서 일반 중도해지 예상액을 조회하고, 특별중도해지 사유에 해당하는지와 필요한 증빙을 확인한 뒤 해지하세요.',
+        link: '/blog/youth-future-savings-vs-jump-account',
+        linkText: '청년도약계좌 5,000만원 형성 및 중도해지 방지법 읽기'
       }
     ]
   },
   {
-    category: '대출·신용관리',
+    category: '집·대출·전세',
     badge: 'badge-credit',
     items: [
       {
@@ -81,26 +73,15 @@ const qnaCategories = [
         linkText: '마이너스통장 DSR 한도 산정법 및 주담대 전 관리법 읽기'
       },
       {
-        q: '금리인하요구권은 1년에 몇 번까지 신청할 수 있으며 거절 시 불이익이 있나요?',
-        a: '법적으로 신청 횟수 제한이 없습니다. 승진, 연봉 인상, 신용점수 상승 등 상태 개선이 있을 때마다 수시로 신청할 수 있으며, 거절당하더라도 신용점수나 은행 거래에 0.1%의 불이익도 없습니다.',
+        q: '금리인하요구권은 언제 신청하나요?',
+        sources: [{ name: "금융위원회 금리인하요구권 안내", url: "https://www.fsc.go.kr/no010101/76792" }],
+        a: '소득이 늘거나 신용 상태가 개선되면 해당 대출이 금리인하요구 대상인지 확인하고 금융회사에 증빙을 제출하세요. 심사 결과에 따라 거절될 수 있습니다.',
         link: '/blog/loan-interest-rate-reduction-right',
         linkText: '금리인하요구권 승인율 높이는 꿀팁 및 거절 대응법 읽기'
-      }
-    ]
-  },
-  {
-    category: '정부지원금·정책',
-    badge: 'badge-subsidy',
-    items: [
-      {
-        q: '청년도약계좌를 5년 다 못 채우고 3년 만에 중도 해지하면 정부기여금을 못 받나요?',
-        a: '2026 개편안에 따라 가입 후 3년 이상 유지하고 해지할 경우 15.4% 비과세 혜택이 100% 정상 적용되며, 정부 기여금도 60% 수준까지 부분 지급받을 수 있습니다. 또한 결혼, 출산, 생애최초 주택구입 시에는 특별중도해지로 인정되어 5년 만기와 동일하게 100% 전액 수령합니다.',
-        link: '/blog/youth-future-savings-vs-jump-account',
-        linkText: '청년도약계좌 5,000만원 형성 및 중도해지 방지법 읽기'
       },
       {
-        q: '신생아 특례 주택담보대출은 DSR 규제가 면제되나요?',
-        a: '네, DSR 규제가 100% 전면 면제되고 LTV(최대 80%)와 DTI(최대 60%)만 적용됩니다. 따라서 소득이 적더라도 주택 가격의 최대 80%(최대 5억 원)까지 1.6%~3.3% 초저금리로 대출을 받을 수 있습니다.',
+        q: '신생아 특례 디딤돌대출을 받을 때 DSR을 어떻게 확인하나요?',
+        a: '기금 대출과 추가로 받는 은행 대출은 심사 기준이 다를 수 있습니다. 수탁은행에 대출별 DSR 적용 여부와 함께 소득, 기존 부채, 담보 평가액을 반영한 DTI·LTV 기준 한도를 확인하세요.',
         link: '/blog/newborn-special-mortgage-loan-2026',
         linkText: '2026 신생아 특례 주담대 1.6% 대출 가이드 읽기'
       }
@@ -127,9 +108,9 @@ const faqSchema = {
 
 <BaseLayout
   title="금융 실무 Q&A 센터 | 메가머니모멘텀 (MMM)"
-  description="세무, 주식·ETF, ISA 절세계좌, 대출·신용관리와 정부지원금에 관한 질문을 정리했습니다."
+  description="세무, 해외주식 양도세, ISA 절세계좌, 집·대출·전세와 정부지원금에 관한 질문을 정리했습니다."
 >
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <div class="container" style="padding: 2rem 0 4rem 0;">
     <!-- Q&A Hero Header -->
@@ -146,7 +127,7 @@ const faqSchema = {
         금융 실무 <span style="color: var(--primary);">Q&A 센터</span>
       </h1>
       <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 650px; margin: 0 auto; line-height: 1.6;">
-        국세청, 기재부, 금융감독원 공식 법률과 고시에 기반하여 독자분들이 가장 많이 질문하시는 핵심 금융·세무 궁금증을 명쾌하게 해결해 드립니다.
+        상품과 과세연도에 따라 달라지는 조건을 확인해 보세요.
       </p>
     </header>
 
@@ -168,7 +149,10 @@ const faqSchema = {
                       Q. {item.q}
                     </summary>
                     <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--border-color); font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">
-                      <p style="margin: 0 0 0.75rem 0;">💡 <strong>답변:</strong> {item.a}</p>
+                      <p style="margin: 0 0 0.75rem 0;">{item.a}</p>
+                      {'sources' in item && item.sources?.map(source => (
+                        <p><a href={source.url}>{source.name}</a></p>
+                      ))}
                       {publishedPaths.has(item.link) && (
                         <a href={item.link} style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--primary); font-weight: 700; font-size: 0.875rem; text-decoration: none;">
                           <span>{item.linkText}</span>

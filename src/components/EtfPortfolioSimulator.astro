@@ -32,6 +32,10 @@ const assumptions = isEn
         : '수익률 가정과 계좌 유형을 바꿔 분배금과 세금 차이를 비교하세요.'}
     </p>
 
+    <p>{isEn
+      ? 'Only the existing standard ISA is modeled. The new Productive Finance ISA is excluded.'
+      : '기존 일반 ISA만 모델링하며 새 생산적금융 ISA는 적용하지 않습니다.'}</p>
+
     <!-- Master Mode Tabs -->
     <div class="master-tab-wrap">
       <button type="button" class="master-tab-btn active" id="tab-future-btn" data-target="future-view">
@@ -333,35 +337,32 @@ const assumptions = isEn
     </div>
   </div>
 
-  <!-- VIEW 2: HISTORICAL TIME MACHINE BACKTEST (PAST 1~30 YEARS) -->
+  <!-- VIEW 2: ANNUAL SCENARIOS -->
   <div class="sim-view-section" id="history-view">
     <div class="time-machine-banner">
       <div class="tm-banner-icon">⏳</div>
       <div class="tm-banner-text">
         <h3 class="tm-banner-title">
-          {isEn ? 'Annual scenario comparison Engine (1996 ~ 2026)' : '연도별 가상 투자 시나리오'}
+          {isEn ? 'Hypothetical scenario based on 2026' : '2026년 기준 가상 시나리오'}
         </h3>
         <p class="tm-banner-desc">
           {isEn
-            ? 'Illustrative annual scenarios including proxies before fund launches. Uses current account rules for the entire period.'
-            : '상품 출시 전 대체 수치가 포함된 가상 연간 시나리오입니다. 전 기간에 현재 계좌 규정을 가정하며 실제 상품 수익률과 다릅니다.'}
+            ? 'Illustrative annual scenarios including proxies before fund launches. Uses 2026 account rules for the entire period.'
+            : '상품 출시 전 대체 수치가 포함된 가상 연간 시나리오입니다. 전 기간에 2026년 계좌 규정을 가정하며 실제 상품 수익률과 다릅니다.'}
         </p>
       </div>
     </div>
 
     <!-- Quick Past Horizon Selector -->
     <div class="hist-horizon-section">
-      <div class="hist-label">{isEn ? '⚡ Select Investment Start Point in the Past:' : '⚡ 과거 투자 시작 시점 선택 (최장 30년):'}</div>
+      <div class="hist-label">{isEn ? 'Start year · hypothetical scenario based on 2026' : '시작 연도 · 2026년 기준 가상 시나리오'}</div>
       <div class="hist-btn-grid">
-        <button type="button" class="hist-quick-btn" data-years="1">1년 전 (2025)</button>
-        <button type="button" class="hist-quick-btn" data-years="2">2년 전 (2024)</button>
-        <button type="button" class="hist-quick-btn" data-years="3">3년 전 (2023)</button>
-        <button type="button" class="hist-quick-btn" data-years="5">5년 전 (2021)</button>
-        <button type="button" class="hist-quick-btn" data-years="7">7년 전 (2019)</button>
-        <button type="button" class="hist-quick-btn active" data-years="10">10년 전 (2016)</button>
-        <button type="button" class="hist-quick-btn" data-years="15">15년 전 (2011/SCHD상장)</button>
-        <button type="button" class="hist-quick-btn" data-years="20">20년 전 (2006/금융위기전)</button>
-        <button type="button" class="hist-quick-btn" data-years="30">30년 전 (1996/최장 30년!)</button>
+        {[1, 2, 3, 5, 7, 10, 15, 20, 30].map(years => (
+          <button type="button" class:list={['hist-quick-btn', { active: years === 10 }]} data-years={years}>
+            {isEn ? `${2026 - years} start` : `${2026 - years}년 시작`}
+            <small>{isEn ? 'Hypothetical · 2026 basis' : '2026년 기준 가상 시나리오'}</small>
+          </button>
+        ))}
       </div>
     </div>
 
@@ -369,12 +370,12 @@ const assumptions = isEn
       <!-- Left: Historical Inputs -->
       <div class="sim-card-panel">
         <h3 class="panel-heading">
-          <span>🏛️</span> {isEn ? 'Historical Backtest Parameters' : '1. 과거 투자 조건 및 대상 ETF 설정'}
+          <span>🏛️</span> {isEn ? 'Scenario parameters' : '1. 가상 투자 조건 및 대상 ETF 설정'}
         </h3>
 
         <!-- Target Asset Selector -->
         <div class="form-group">
-          <label class="option-title">{isEn ? 'Target Asset / Portfolio:' : '백테스트 대상 ETF 및 포트폴리오:'}</label>
+          <label class="option-title">{isEn ? 'Target Asset / Portfolio:' : '가상 투자 대상 ETF 및 포트폴리오:'}</label>
           <select id="hist-asset-select" class="sim-select" style="padding: 0.6rem;">
             <option value="jepq">⚡ JEPQ (JPMorgan 나스닥 커버드콜 예시)</option>
             <option value="schd">🇺🇸 SCHD (미국배당다우존스) 예시</option>
@@ -391,8 +392,8 @@ const assumptions = isEn
         <!-- Historical Horizon Slider -->
         <div class="form-group">
           <div class="form-label-row">
-            <label for="hist-years-range">{isEn ? 'Past Time Horizon:' : '과거 투자 기간:'}</label>
-            <span class="highlight-val" id="hist-years-display">10년 전 (2016년 시작)</span>
+            <label for="hist-years-range">{isEn ? 'Past Time Horizon:' : '가상 투자 기간:'}</label>
+            <span class="highlight-val" id="hist-years-display">2016–2026</span>
           </div>
           <div class="input-range-wrap">
             <input type="range" id="hist-years-range" min="1" max="30" step="1" value="10" class="sim-range" />
@@ -402,7 +403,7 @@ const assumptions = isEn
         <!-- Initial Lump Sum -->
         <div class="form-group">
           <div class="form-label-row">
-            <label for="hist-initial-range">{isEn ? 'Initial Investment at Start:' : '과거 시작 시점 거치 원금:'}</label>
+            <label for="hist-initial-range">{isEn ? 'Initial Investment at Start:' : '시작 시점 거치 원금:'}</label>
             <span class="highlight-val" id="hist-initial-display">2,000만 원</span>
           </div>
           <div class="input-range-wrap">
@@ -413,7 +414,7 @@ const assumptions = isEn
         <!-- Monthly DCA -->
         <div class="form-group">
           <div class="form-label-row">
-            <label for="hist-monthly-range">{isEn ? 'Past Monthly DCA Contribution:' : '과거 매월 정기 적립액:'}</label>
+            <label for="hist-monthly-range">{isEn ? 'Past Monthly DCA Contribution:' : '매월 정기 적립액:'}</label>
             <span class="highlight-val" id="hist-monthly-display">100만 원 / 월</span>
           </div>
           <div class="input-range-wrap">
@@ -568,7 +569,7 @@ const assumptions = isEn
       tabFutureBtn?.classList.remove('active');
       historyView?.classList.add('active');
       futureView?.classList.remove('active');
-      calculateHistoricalBacktest();
+      calculateAnnualScenario();
     });
 
     // -------------------------------------------------------------
@@ -888,7 +889,7 @@ const assumptions = isEn
         const yrs = btn.getAttribute('data-years');
         if (yrs && histYearsRange) {
           histYearsRange.value = yrs;
-          calculateHistoricalBacktest();
+          calculateAnnualScenario();
         }
       });
     });
@@ -897,21 +898,21 @@ const assumptions = isEn
       isHistDrip = true;
       histDripOnBtn.classList.add('active');
       histDripOffBtn?.classList.remove('active');
-      calculateHistoricalBacktest();
+      calculateAnnualScenario();
     });
 
     histDripOffBtn?.addEventListener('click', () => {
       isHistDrip = false;
       histDripOffBtn.classList.add('active');
       histDripOnBtn?.classList.remove('active');
-      calculateHistoricalBacktest();
+      calculateAnnualScenario();
     });
 
     [histYearsRange, histInitialRange, histMonthlyRange, histAssetSelect, histAccountSelect].forEach(el => {
-      el?.addEventListener('input', calculateHistoricalBacktest);
+      el?.addEventListener('input', calculateAnnualScenario);
     });
 
-    function calculateHistoricalBacktest() {
+    function calculateAnnualScenario() {
       const initialWon = histInitialRange.valueAsNumber * 10000;
       const monthlyWon = histMonthlyRange.valueAsNumber * 10000;
       const assetKey = histAssetSelect.value;
@@ -924,8 +925,8 @@ const assumptions = isEn
 
       if (histYearsDisplay) {
         histYearsDisplay.textContent = isEn
-          ? `${yearsBack} Years Ago (Started ${startYear})`
-          : `${yearsBack}년 전 (${startYear}년 시작)`;
+          ? `${startYear}–2026 (${yearsBack} years)`
+          : `${startYear}년 시작 (2026년 기준 ${yearsBack}년)`;
       }
       if (histInitialDisplay) histInitialDisplay.textContent = formatMoney(initialWon, isEn);
       if (histMonthlyDisplay) histMonthlyDisplay.textContent = `${formatMoney(monthlyWon, isEn)}${isEn ? '/mo' : ' / 월'}`;
@@ -1056,7 +1057,7 @@ const assumptions = isEn
 
     // Run calculations
     calculateForwardSimulation();
-    calculateHistoricalBacktest();
+    calculateAnnualScenario();
   }
 
   initApp();
@@ -1277,6 +1278,7 @@ const assumptions = isEn
     transition: all 0.15s ease;
   }
 
+  .hist-quick-btn small { display: block; margin-top: 0.25rem; word-break: keep-all; }
   .hist-quick-btn:hover {
     border-color: var(--primary);
   }

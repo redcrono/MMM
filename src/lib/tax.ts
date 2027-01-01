@@ -28,8 +28,37 @@ export function housingTax(price: number, mode: string, share = 50) {
 // 소득세법 제59조의3. 근로소득만 있는 경우, 개인지방소득세 효과 포함.
 // https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1030454707
 export function pensionCredit(salary: number, savings: number, irp: number) {
+  // Employment income only. The credit is non-refundable (소득세법 제61조).
+  if (salary <= 0) return 0;
   const eligible = Math.min(Math.min(savings, 6_000_000) + irp, 9_000_000);
   return Math.round(eligible * (salary <= 55_000_000 ? 165 : 132) / 1000);
+}
+
+export function needsYouthCheck(year: number, salary: number) {
+  return year === 2027 && salary > 55_000_000;
+}
+
+// All amounts are in won. Only the increase over existing contributions is shown.
+export function comparePension({ year, salary, savings, irp, extra, youth }: {
+  year: number; salary: number; savings: number; irp: number; extra: number; youth: boolean | null;
+}) {
+  if (salary <= 0 || ![salary, savings, irp, extra].every(n => Number.isSafeInteger(n) && n >= 0)) {
+    return { status: 'invalid' } as const;
+  }
+  if (needsYouthCheck(year, salary)) {
+    if (youth === true) return { status: 'youth' } as const;
+    if (youth !== false) return { status: 'pending' } as const;
+  }
+  if (extra === 0) return { status: 'none' } as const;
+
+  const before = pensionCredit(salary, savings, irp);
+  const fill = Math.min(extra, Math.max(0, 6_000_000 - savings));
+  const rows = [extra, fill, 0].map(toSavings => {
+    const toIrp = extra - toSavings;
+    const reduction = pensionCredit(salary, savings + toSavings, irp + toIrp) - before;
+    return { toSavings, toIrp, reduction };
+  });
+  return { status: 'ready', rows } as const;
 }
 
 // 조세특례제한법 제91조의18. 해지 시 계좌 전체의 과세대상 순소득 기준.

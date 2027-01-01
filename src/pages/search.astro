@@ -1,15 +1,27 @@
 ---
-import { getPublishedPosts } from "../lib/blog";
+import { categories, getPublishedPosts } from "../lib/blog";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const searchOnlyTags: Record<string, string[]> = {
+  "2026-year-end-tax-settlement-preview-deduction-maximizer-guide": ["운동비", "50만원", "102만원"],
+  "2026-stress-dsr-stage3-seoul-mortgage-limit": ["30년 만기", "변동형"],
+  "2026-housing-subscription-monthly-250k-reform-strategy": ["10만 원", "10만원"],
+  "2026-housing-pension-reverse-mortgage-1200m-payout-calculation-guide": ["12억 원", "12억원"],
+  "2026-marriage-tax-credit-1m-childbirth-subsidy-tax-free-guide": ["혼인신고"],
+  "2026-isa-vs-pension-vs-irp-tax-saving-portfolio-comparison": ["월 100만 원", "100만원"],
+  "2026-year-end-isa-account-20m-limit-carryover-tax-strategy": ["800만 원", "800만원"],
+  "2026-temporary-two-home-capital-gains-tax-exemption-disposal-period-guide": ["양도세"],
+};
 
 const allPosts = await getPublishedPosts();
 const searchIndex = allPosts.map((post) => ({
   title: post.data.title,
-  description: post.data.description,
+  description: post.data.cardDescription ?? post.data.description,
+  keywords: post.data.description,
   slug: post.slug,
   category: post.data.category,
   categoryName: post.data.categoryName,
-  date: post.data.pubDate.toISOString().slice(0, 10),
+  date: post.data.pubDate?.toISOString().slice(0, 10),
   tags: post.data.tags || [],
   isEn: post.slug.startsWith("en-") || post.slug.startsWith("korea-") || post.slug.startsWith("open-") || post.slug.startsWith("best-korea-") || post.slug.includes("-expats") || post.slug.includes("-foreigners") || post.slug.includes("travel-cards"),
 }));
@@ -17,7 +29,7 @@ const searchIndex = allPosts.map((post) => ({
 
 <BaseLayout
   title="금융·세무 가이드 통합 검색 | 메가머니모멘텀"
-  description="메가머니모멘텀의 절세, ISA, 연말정산, 정부지원금, ETF 시뮬레이터 및 경제 트렌드 분석 아티클 통합 검색 서비스입니다."
+  description="메가머니모멘텀의 세금·연말정산, 절세계좌·연금, 집·대출·전세 가이드 통합 검색 서비스입니다."
   noindex={true}
 >
   <div class="container-article">
@@ -27,14 +39,14 @@ const searchIndex = allPosts.map((post) => ({
       </div>
       <h1 class="article-title">금융·세무 콘텐츠 통합 검색</h1>
       <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
-        궁금한 세무 혜택, 정부지원금, ETF 투자 전략, 금융 계산기를 키워드로 빠르게 검색해 보세요.
+        세금·연말정산, 절세계좌·연금, 집·대출·전세 글을 키워드로 검색해 보세요.
       </p>
 
       <div style="margin-top: 1.75rem; position: relative; max-width: 640px; margin-left: auto; margin-right: auto;">
         <input
           type="search"
           id="search-input"
-          placeholder="예: ISA 계좌, 연말정산, 커버드콜, 청년월세, 스트레스 DSR..."
+          placeholder="예: ISA 계좌, 연말정산, 연금저축, 전세보증, 스트레스 DSR..."
           autofocus
           style="width: 100%; padding: 1rem 1.25rem 1rem 3rem; font-size: 1.05rem; border-radius: var(--radius-lg); border: 2px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-family: inherit; box-shadow: var(--shadow-sm); outline: none; transition: border-color 0.15s ease;"
         />
@@ -57,17 +69,17 @@ const searchIndex = allPosts.map((post) => ({
       <!-- Quick Category Chips -->
       <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
         <button class="filter-chip active" data-cat="all">전체보기</button>
-        <button class="filter-chip" data-cat="tax">절세·세무</button>
-        <button class="filter-chip" data-cat="wealth">자산관리·ISA</button>
-        <button class="filter-chip" data-cat="stocks">주식·ETF</button>
-        <button class="filter-chip" data-cat="subsidy">정부지원금</button>
-        <button class="filter-chip" data-cat="economy">경제이슈</button>
-        <button class="filter-chip" data-cat="en">English Guides</button>
+        {categories.map(({ slug, name }) => <button class="filter-chip" data-cat={slug}>{name}</button>)}
+        {searchIndex.some(post => post.isEn) && <button class="filter-chip" data-cat="en">English Guides</button>}
       </div>
     </header>
 
+    <nav aria-label="금융 계산기" style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+      <a class="btn btn-primary" href="/tools#pension">연금저축·IRP 세액공제 계산기</a>
+      <a class="btn btn-secondary" href="/tools">금융 계산기 전체보기</a>
+    </nav>
     <div id="search-status" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted); font-weight: 600;">
-      전체 <span id="count-display">{searchIndex.length}</span>개의 아티클이 등록되어 있습니다.
+      전체 {searchIndex.length}편 중 <span id="count-display">{searchIndex.length}</span>편 표시
     </div>
 
     <!-- Search Results Container -->
@@ -76,9 +88,9 @@ const searchIndex = allPosts.map((post) => ({
         <article
           class="search-card"
           data-title={post.title.toLowerCase()}
-          data-desc={post.description.toLowerCase()}
+          data-desc={`${post.description} ${post.keywords} ${post.categoryName}`.toLowerCase()}
           data-category={post.category}
-          data-tags={post.tags.join(",").toLowerCase()}
+          data-tags={post.tags.concat(searchOnlyTags[post.slug] ?? []).join(",").toLowerCase()}
           data-en={post.isEn ? "true" : "false"}
           style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem 1.5rem; transition: transform 0.15s ease, box-shadow 0.15s ease;"
         >
@@ -86,7 +98,7 @@ const searchIndex = allPosts.map((post) => ({
             <span class={`badge-category badge-${post.category}`} style="font-size: 0.75rem; padding: 0.2rem 0.5rem;">
               {post.categoryName || post.category}
             </span>
-            <span style="font-size: 0.8rem; color: var(--text-light);">{post.date}</span>
+            {post.date && <span style="font-size: 0.8rem; color: var(--text-light);">{post.date}</span>}
             {post.isEn && (
               <span style="font-size: 0.7rem; background: #3b82f6; color: #ffffff; padding: 0.15rem 0.4rem; border-radius: 4px; font-weight: 700;">
                 EN
@@ -123,15 +135,13 @@ const searchIndex = allPosts.map((post) => ({
     <!-- Empty State -->
     <div id="no-results" style="display: none; text-align: center; padding: 3rem 1rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
       <p style="font-size: 1.25rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">
-        검색 결과가 없습니다
+        검색어와 일치하는 글이 없습니다
       </p>
       <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-        다른 키워드로 검색하시거나 아래 추천 금융 도구를 이용해 보세요.
+        다른 키워드를 입력하거나 위의 계산기를 이용해 보세요.
       </p>
       <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="/etf" class="btn btn-primary">ETF 배당 시뮬레이터</a>
-        <a href="/tools" class="btn btn-secondary">절세 계산기</a>
-        <a href="/ladder" class="btn btn-outline">자산 사다리 진단</a>
+        <a href="/tools" class="btn btn-outline">순자산 계산기</a>
       </div>
     </div>
   </div>
@@ -179,6 +189,7 @@ const searchIndex = allPosts.map((post) => ({
 
       function filterCards() {
         const query = (input.value || "").trim().toLowerCase();
+        const terms = query.split(/\s+/).filter(Boolean);
         let visibleCount = 0;
 
         cards.forEach((card) => {
@@ -195,14 +206,12 @@ const searchIndex = allPosts.map((post) => ({
             matchesCat = category === activeCat;
           }
 
-          let matchesQuery = true;
-          if (query) {
-            matchesQuery =
-              title.includes(query) ||
-              desc.includes(query) ||
-              tags.includes(query) ||
-              category.includes(query);
-          }
+          // Match Latin tokens as words so IRP cannot match airport.
+          const text = [title, desc, tags, category].join(" ");
+          const words = text.match(/[a-z0-9]+/g) || [];
+          const matchesQuery = terms.every(term =>
+            /^[a-z0-9]+$/.test(term) ? words.includes(term) : text.includes(term)
+          );
 
           if (matchesCat && matchesQuery) {
             card.style.display = "block";
@@ -216,24 +225,32 @@ const searchIndex = allPosts.map((post) => ({
         noResults.style.display = visibleCount === 0 ? "block" : "none";
       }
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const initialQ = urlParams.get("q");
-      if (initialQ) {
-        input.value = initialQ;
+      const allowed = new Set(chips.map(chip => chip.dataset.cat));
+      function restoreSearch() {
+        const saved = history.state?.mmSearch;
+        input.value = typeof saved?.q === "string"
+          ? saved.q : (new URL(location.href).searchParams.get("q") || "");
+        activeCat = allowed.has(saved?.cat) ? saved.cat : "all";
+        chips.forEach(c => c.classList.toggle("active", c.dataset.cat === activeCat));
+        filterCards();
       }
-
-      input.addEventListener("input", filterCards);
-
-      chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          chips.forEach((c) => c.classList.remove("active"));
-          chip.classList.add("active");
-          activeCat = chip.getAttribute("data-cat") || "all";
-          filterCards();
-        });
-      });
-
-      filterCards();
+      function updateSearch() {
+        filterCards();
+        const url = new URL(location.href);
+        if (url.searchParams.has("q") && url.searchParams.get("q") !== input.value) {
+          url.searchParams.delete("q");
+        }
+        const mmSearch = { q: input.value, cat: activeCat };
+        history.replaceState({ ...history.state, mmSearch }, "", url);
+      }
+      input.addEventListener("input", updateSearch);
+      chips.forEach(chip => chip.addEventListener("click", () => {
+        activeCat = chip.dataset.cat || "all";
+        chips.forEach(c => c.classList.toggle("active", c === chip));
+        updateSearch();
+      }));
+      restoreSearch();
+      window.addEventListener("pageshow", restoreSearch);
     })();
   </script>
 </BaseLayout>

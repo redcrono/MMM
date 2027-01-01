@@ -1,0 +1,17 @@
+---
+interface Props {
+  pubDate?: Date;
+  locale: 'ko-KR' | 'en-US';
+}
+
+const { pubDate, locale } = Astro.props;
+---
+
+{pubDate && (
+  <>
+    <span>•</span>
+    <time datetime={pubDate.toISOString()}>
+      {new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' }).format(pubDate)}
+    </time>
+  </>
+)}

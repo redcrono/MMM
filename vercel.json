@@ -5,13 +5,19 @@
     {
       "source": "/field-quote",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
       "source": "/field-quote-en",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     }
   ],
@@ -22,11 +28,6 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/blog/2026-raise-credit-score-to-950-kcb-nice-master-guide",
-      "destination": "/blog/raise-credit-score-to-900",
-      "statusCode": 301
-    },
     {
       "source": "/blog/2026-us-stock-250m-capital-gains-tax-loss-harvesting",
       "destination": "/blog/overseas-stock-capital-gains-tax",
@@ -45,6 +46,36 @@
     {
       "source": "/blog/treasury-bond-investment-guide",
       "destination": "/blog/2026-individual-investor-government-bonds-5yr-10yr-tax-benefit-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/stepping-stone-vs-stepping-loan-guide",
+      "destination": "/blog/2026-didimdol-stepping-stone-mortgage-rate-overhaul",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/2026-kpass-multi-child-refund-gym-swimming-tax-deduction-guide",
+      "destination": "/blog/2026-year-end-tax-settlement-preview-deduction-maximizer-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/stocks",
+      "destination": "/category/tax",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/subsidy",
+      "destination": "/category/credit",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/economy",
+      "destination": "/category/credit",
+      "statusCode": 301
+    },
+    {
+      "source": "/ladder",
+      "destination": "/tools",
       "statusCode": 301
     }
   ]

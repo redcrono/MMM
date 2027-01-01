@@ -1,0 +1,33 @@
+---
+import { getPublishedPosts } from '../../lib/blog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const guides = (await getPublishedPosts()).filter(post => post.data.category === 'expats');
+---
+
+<BaseLayout
+  title="Korean financial tools and guides | MegaMoneyMomentum"
+  description="Explore financial tools and read answers to common tax questions."
+>
+  <div class="container-article">
+    <header class="article-header">
+      <h1 class="article-title">Korean financial tools and guides</h1>
+    </header>
+    {guides.map(({ data, slug }) => (
+      <article class="blog-card">
+        <div class="blog-card-body">
+          <h2><a href={`/blog/${slug}`}>{data.title}</a></h2>
+          <p>{data.cardDescription ?? data.description}</p>
+        </div>
+      </article>
+    ))}
+    <section class="article-content">
+      <h2>More in English</h2>
+      <ul>
+        <li><a href="/en/qna">Questions about Korean taxes and banking</a></li>
+        <li><a href="/en/tools">Financial calculators</a></li>
+        <li><a href="/en/about">How we prepare these guides</a></li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

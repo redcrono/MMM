@@ -1,6 +1,16 @@
+import { findAndReplace } from 'mdast-util-find-and-replace';
+import remarkGfm from 'remark-gfm';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
+
+// CommonMark leaves **...(...)** literal when a Korean particle follows the closing marks.
+function koreanStrong() {
+  return tree => findAndReplace(tree, [
+    /\*\*([^*\n]+\))\*\*(?=[가-힣])/g,
+    (_, value) => ({ type: 'strong', children: [{ type: 'text', value }] }),
+  ]);
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -15,32 +25,14 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/admin') &&
-        !page.includes('/search') &&
-        !page.includes('/en/') &&
-        !page.endsWith('/en') &&
-        !page.includes('/blog/en-') &&
-        !page.includes('/blog/korea-') &&
-        !page.includes('/blog/open-korea-') &&
-        !page.includes('/blog/best-korea-') &&
-        !page.includes('-expats') &&
-        !page.includes('-foreigners') &&
-        !page.includes('travel-cards') &&
-        !page.endsWith('/contact') &&
-        !page.endsWith('/privacy') &&
-        !page.endsWith('/terms') &&
-        !page.endsWith('/disclaimer') &&
-        !page.endsWith('/battle') &&
-        !page.endsWith('/calendar') &&
-        !page.endsWith('/ladder') &&
-        !page.endsWith('/tools') &&
-        !page.endsWith('/etf') &&
-        !page.endsWith('/qna'),
+      filter: (page) => { const p = new URL(page).pathname; return p === '/' || p === '/about' || p === '/editorial-guidelines' || /^\/(blog|category)\/[^/]+\/?$/.test(p); },
     }),
     mdx(),
   ],
   markdown: {
+    // A single tilde denotes a range in Korean. Keep double-tilde strikethrough.
+    gfm: false,
+    remarkPlugins: [[remarkGfm, { singleTilde: false }], koreanStrong],
     shikiConfig: {
       theme: 'github-dark',
     },

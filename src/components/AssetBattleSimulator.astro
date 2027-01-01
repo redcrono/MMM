@@ -8,8 +8,6 @@ interface Props {
 const { isEn = false } = Astro.props;
 const guides = await getPublishedGuides({
   nasdaq: '/blog/us-etf-qqqm-vs-qqq-difference',
-  sp500: '/blog/sp500-vs-nasdaq100-longterm-strategy',
-  schd: '/blog/schd-vs-jepi-monthly-dividend-comparison',
   treasury: '/blog/2026-individual-investor-government-bonds-5yr-10yr-tax-benefit-guide',
   gold: '/blog/gold-investment-tax-comparison-2026',
   bank: '/blog/best-parking-accounts-cma-2026',
@@ -33,6 +31,9 @@ const guides = await getPublishedGuides({
         ? 'Real-time pre-tax compounding model across US Equities, Dividend Cash Flow, Sovereign Bonds, Gold, and Bank Deposits.'
         : 'S&P500, 나스닥100, SCHD, 국채20년물, 금 현물, 은행 예금의 세전 자산과 월평균 배당 추정액을 실시간 비교해 보세요.'}
     </p>
+    <p>{isEn
+      ? 'This scenario compares pre-tax returns. The ISA model in the ETF calculator covers the existing standard ISA only and excludes the new Productive Finance ISA.'
+      : '이 도구는 세전 수익률을 비교합니다. ETF 계산기의 ISA 계산은 기존 일반 ISA만 모델링하며 새 생산적금융 ISA는 적용하지 않습니다.'}</p>
   </div>
 
   <!-- Interactive Controls Grid -->

@@ -1,14 +1,22 @@
 ---
-// Interactive Tax Savings Widget for Information Gain
 interface Props {
   lang?: 'ko' | 'en';
 }
 
 const { lang = Astro.url.pathname.startsWith('/en') ? 'en' : 'ko' } = Astro.props;
 const isEn = lang === 'en';
+const amounts = [
+  ['salary-select', 'salary', isEn ? 'Gross salary' : '총급여', 5000],
+  ['deposit-amount', 'savings', isEn ? 'Pension savings' : '연금저축 납입액', 540],
+  ['irp-amount', 'irp', isEn ? 'Personal IRP / DC contributions' : 'IRP·DC 본인 납입액', 240],
+  ['extra-amount', 'extra', isEn ? 'Additional contribution' : '더 넣을 돈', 120],
+] as const;
+const strategies = isEn
+  ? ['All to pension savings', 'Fill pension savings to KRW 6M, then IRP', 'All to IRP']
+  : ['전부 연금저축', '연금저축을 600만 원까지 채우고 나머지는 IRP', '전부 IRP'];
 ---
 
-<div class="calculator-widget">
+<div class="calculator-widget" id="pension" data-lang={lang}>
   <div class="calc-header">
     <div class="calc-icon" style="color: var(--primary); display: flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; background: var(--primary-light); border-radius: var(--radius-md); flex-shrink: 0;">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -26,45 +34,60 @@ const isEn = lang === 'en';
     </div>
     <div>
       <h3 class="calc-title">
-        {isEn ? "2026 Korea Pension (IRP / Pension Savings) Tax Credit Calculator" : "2026 연금계좌(IRP/연금저축) 세액공제 계산기"}
+        {isEn ? 'Compare additional pension contributions' : '연금저축·IRP 추가 납입 비교 계산기'}
       </h3>
       <p class="calc-subtitle">
-        {isEn ? "For residents with employment income only. Enter annual personal contributions in KRW 10,000 units." : "근로소득만 있는 거주자의 연간 본인 부담금을 만 원 단위로 입력하세요."}
+        {isEn
+          ? 'Employment income only. Exclude ISA maturity transfers and severance payments.'
+          : '근로소득만 있는 사람 기준입니다. ISA 만기 자금과 퇴직금은 빼고 넣으세요.'}
       </p>
     </div>
   </div>
 
   <div class="calc-form-grid">
-    <div class="calc-field">
-      <label for="salary-select" class="calc-label">{isEn ? 'Gross salary (KRW 10,000)' : '총급여 (만 원)'}</label>
-      <input id="salary-select" type="number" min="0" step="any" required value="5500" class="calc-select" />
+    <div>
+      <label for="pension-year" class="calc-label">{isEn ? 'Contribution year' : '납입 연도'}</label>
+      <select id="pension-year" name="year" class="calc-select">
+        <option value="2026">2026</option>
+        <option value="2027" selected>2027</option>
+      </select>
     </div>
-    <div class="calc-field">
-      <label for="deposit-amount" class="calc-label">{isEn ? 'Pension savings (KRW 10,000)' : '연금저축 (만 원)'}</label>
-      <input id="deposit-amount" type="number" min="0" step="any" required value="600" class="calc-select" />
+    <div id="youth-question" hidden>
+      <label for="pension-youth" class="calc-label">{isEn ? 'Do you qualify as a young contributor?' : '청년인가요?'}</label>
+      <select id="pension-youth" name="youth" class="calc-select">
+        <option value="">{isEn ? 'Please select' : '선택하세요'}</option>
+        <option value="no">{isEn ? 'No' : '아니요'}</option>
+        <option value="yes">{isEn ? 'Yes or unsure' : '예·잘 모르겠음'}</option>
+      </select>
     </div>
-    <div class="calc-field">
-      <label for="irp-amount" class="calc-label">{isEn ? 'IRP / DC (KRW 10,000)' : 'IRP·DC 본인 납입 (만 원)'}</label>
-      <input id="irp-amount" type="number" min="0" step="any" required value="300" class="calc-select" />
-    </div>
+    {amounts.map(([id, name, label, value]) => (
+      <div>
+        <label for={id} class="calc-label">{label} {isEn ? '(KRW 10,000)' : '(만 원)'}</label>
+        <input {id} {name} type="number" min="0" step="0.0001" required {value} class="calc-select" />
+      </div>
+    ))}
   </div>
-
-  <p>{isEn
-    ? 'Eligible up to KRW 6M for pension savings and KRW 9M combined. Including local tax, 16.5% up to KRW 55M salary and 13.2% above. Excludes special transfers.'
-    : '연금저축 최대 600만 원, 합산 최대 900만 원까지 공제 대상입니다. 지방소득세 포함 총급여 5,500만 원 이하는 16.5%, 초과는 13.2%입니다. ISA 만기 전환 등 특례는 제외합니다.'}</p>
-  <div class="calc-result-box">
-    <div class="calc-result-main">
-      <span class="calc-result-label">{isEn ? 'Potential credit' : '세액공제 가능액'}</span>
-      <output id="refund-result" data-lang={lang} class="calc-result-value"></output>
+  <div class="calc-result-box" aria-live="polite">
+    <div id="refund-result">
+      <div id="pension-comparison" hidden>
+        <strong>{isEn ? 'Estimated savings with sufficient tax liability' : '공제할 세금이 충분할 때의 예상 절감액'}</strong>
+        {strategies.map((strategy, i) => (
+          <div class="comparison-row">
+            <div>{['①', '②', '③'][i]} {strategy}<small></small></div>
+            <output></output>
+          </div>
+        ))}
+      </div>
+      <div id="pension-note"></div>
     </div>
-    <div class="calc-result-note">
-      {isEn ? 'Actual savings depend on tax liability. Refunds also depend on withholding.' : '실제 공제는 남은 세액에 한하며 환급액은 기납부세액에 따라 달라집니다.'}
-    </div>
+    <button type="button" id="copy-pension" class="btn btn-secondary" hidden>{isEn ? 'Copy results' : '비교 결과 복사'}</button>
+    <span role="status"></span>
   </div>
 </div>
 
 <style>
   .calculator-widget {
+    scroll-margin-top: 7rem;
     margin: 2.5rem 0;
     padding: 1.5rem;
     background: var(--bg-card);
@@ -127,73 +150,110 @@ const isEn = lang === 'en';
     background: var(--primary-light);
     padding: 1.25rem;
     border-radius: var(--radius-md);
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .comparison-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
+    gap: .5rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--border-color);
   }
-  .calc-result-label {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    display: block;
-    margin-bottom: 0.25rem;
-  }
-  .calc-result-value {
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: var(--primary);
-    letter-spacing: -0.02em;
-    line-height: 1;
-  }
-  .calc-result-note {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-align: right;
-    line-height: 1.5;
-  }
-
+  small { display: block; color: var(--text-muted); }
+  output { color: var(--primary); font-weight: 800; font-size: 1.2rem; }
+  #copy-pension { margin-top: 1rem; }
+  #pension [hidden] { display: none; }
   @media (max-width: 640px) {
-    .calculator-widget {
-      padding: 1.15rem;
-      margin: 1.75rem 0;
-    }
-    .calc-title {
-      font-size: 1.05rem;
-    }
-    .calc-form-grid {
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-    .calc-result-box {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1rem;
-    }
-    .calc-result-value {
-      font-size: 1.45rem;
-    }
-    .calc-result-note {
-      text-align: left;
-      font-size: 0.75rem;
-    }
+    .calculator-widget { padding: 1rem; margin: 1.75rem 0; }
+    .calc-title { font-size: 1.05rem; }
+    .calc-form-grid { grid-template-columns: 1fr; }
+    .calc-result-box { padding: 1rem; }
   }
 </style>
 
 <script>
-  import { pensionCredit } from '../lib/tax';
-  const result = document.getElementById('refund-result')!;
-  const fields = Array.from(document.querySelectorAll<HTMLInputElement>('.calculator-widget input'));
-  function updateCredit() {
-    const en = result.dataset.lang === 'en';
-    const [salary, savings, irp] = fields.map(field => Math.round(field.valueAsNumber * 10000));
-    if (fields.some(field => !field.validity.valid) || savings + irp > 18_000_000) {
-      result.textContent = en ? 'Check inputs (KRW 18M annual limit)' : '입력값 확인 (납입 합계 연 1,800만 원 이내)';
-      return;
-    }
-    result.textContent = pensionCredit(salary, savings, irp).toLocaleString('ko-KR') + (en ? ' KRW' : '원');
+  import { comparePension, needsYouthCheck } from '../lib/tax';
+
+  const widget = document.getElementById('pension')!;
+  const en = widget.dataset.lang === 'en';
+  const year = widget.querySelector<HTMLSelectElement>('[name=year]')!;
+  const youth = widget.querySelector<HTMLSelectElement>('[name=youth]')!;
+  const question = widget.querySelector<HTMLElement>('#youth-question')!;
+  const result = widget.querySelector<HTMLElement>('#refund-result')!;
+  const comparison = widget.querySelector<HTMLElement>('#pension-comparison')!;
+  const rows = comparison.querySelectorAll('.comparison-row');
+  const note = widget.querySelector('#pension-note')!;
+  const copy = widget.querySelector<HTMLButtonElement>('#copy-pension')!;
+  const status = widget.querySelector<HTMLElement>('[role=status]')!;
+
+  function amount(name: string) {
+    const input = widget.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+    return input.validity.valid ? Math.round(input.valueAsNumber * 10000) : NaN;
   }
-  fields.forEach(field => field.addEventListener('input', updateCredit));
+
+  function updateCredit() {
+    const salary = amount('salary');
+    const showQuestion = needsYouthCheck(Number(year.value), salary);
+    if (showQuestion && question.hidden) youth.value = '';
+    question.hidden = !showQuestion;
+    const credit = comparePension({
+      year: Number(year.value), salary,
+      youth: youth.value === 'no' ? false : youth.value === 'yes' ? true : null,
+      savings: amount('savings'), irp: amount('irp'), extra: amount('extra'),
+    });
+    status.textContent = '';
+    comparison.hidden = copy.hidden = status.hidden = credit.status !== 'ready';
+    rows.forEach((row, index) => {
+      const allocation = row.querySelector('small')!;
+      const output = row.querySelector('output')!;
+      if (credit.status !== 'ready') {
+        allocation.textContent = output.value = '';
+        return;
+      }
+      const { toSavings, toIrp, reduction } = credit.rows[index];
+      const units = (won: number) => (won / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 4 });
+      allocation.textContent = en
+        ? `Pension savings KRW ${toSavings.toLocaleString('en-US')} + IRP KRW ${toIrp.toLocaleString('en-US')}`
+        : `연금저축 ${units(toSavings)}만 원 + IRP ${units(toIrp)}만 원`;
+      output.value = reduction.toLocaleString('ko-KR') + (en ? ' KRW' : '원');
+    });
+
+    switch (credit.status) {
+      case 'invalid':
+        note.textContent = en ? 'Enter a positive salary and check all amounts.' : '총급여와 납입액을 확인하세요.';
+        break;
+      case 'pending':
+        note.textContent = en ? 'Please answer the young contributor question.' : '청년 여부를 선택하세요.';
+        break;
+      case 'youth':
+        note.textContent = en
+          ? 'From 2027 young contributors receive a higher rate on IRP and DC contributions. Estimates are unavailable because the eligibility rules could not be confirmed as of January 1, 2027.'
+          : '2027년부터 청년이 IRP와 DC에 넣은 돈은 공제율이 더 높습니다. 2027년 1월 1일 현재 시행령에서 청년 요건을 확인하지 못해 금액을 보여 드리지 않습니다.';
+        break;
+      case 'none':
+        note.textContent = en ? 'No additional contribution' : '추가 납입 없음';
+        break;
+      case 'ready':
+        note.textContent = credit.rows.every(row => row.reduction === 0)
+          ? (en ? 'The credit limit has already been reached.' : '이미 공제 한도를 채워 더 넣어도 세금이 줄지 않습니다.')
+          : '';
+    }
+  }
+
+  copy.addEventListener('click', async () => {
+    if (copy.hidden) return;
+    try {
+      await navigator.clipboard.writeText(result.innerText);
+      status.textContent = en ? 'Copied' : '복사했습니다.';
+    } catch {
+      status.textContent = en ? 'Select and copy the results above.' : '위 결과를 선택해 복사하세요.';
+    }
+  });
+  widget.addEventListener('input', updateCredit);
+  widget.addEventListener('change', updateCredit);
   updateCredit();
 </script>

@@ -1,0 +1,24 @@
+---
+interface Props { isEn?: boolean }
+const { isEn = false } = Astro.props;
+---
+
+{isEn ? (
+  <section>
+    <h2>Who runs this site</h2>
+    <p>MegaMoneyMomentum operates this site and is responsible for publication and corrections.</p>
+    <h2>Source checks and corrections</h2>
+    <p>We compare claims with legislation, agency notices and product disclosures, checking dates, eligibility and calculations. Where official guidance conflicts, we describe the uncertainty. Errors can remain.</p>
+    <p>Send the page URL, the passage and any supporting document to <a href="mailto:editor@megamomo.co.kr">editor@megamomo.co.kr</a>. We check the report against the original source and correct confirmed errors in the text or links. The update date, when shown, refers to the article as a whole.</p>
+    <p>For other inquiries, email <a href="mailto:contact@megamomo.co.kr">contact@megamomo.co.kr</a>.</p>
+  </section>
+) : (
+  <section>
+    <h2>운영과 글 작성</h2>
+    <p>메가머니모멘텀(MegaMoneyMomentum)이 이 사이트를 운영하며 게시와 정정을 책임집니다.</p>
+    <h2>출처 확인과 정정</h2>
+    <p>법령 원문과 담당 기관 공고, 상품 공시에서 적용 시점과 대상, 계산 기준을 대조합니다. 공식 안내가 서로 다르면 확인이 필요한 부분을 표시합니다. 이 과정에서도 오류가 남을 수 있습니다.</p>
+    <p>글 주소와 해당 문장, 참고 자료를 <a href="mailto:editor@megamomo.co.kr">editor@megamomo.co.kr</a>로 보내 주세요. 제보 내용을 원자료와 대조한 뒤 확인된 오류를 본문이나 출처 링크에 반영합니다. 글에 표시된 업데이트 날짜는 글 전체의 수정일입니다.</p>
+    <p>일반 문의는 <a href="mailto:contact@megamomo.co.kr">contact@megamomo.co.kr</a>로 보내 주세요.</p>
+  </section>
+)}

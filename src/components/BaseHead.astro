@@ -1,6 +1,4 @@
 ---
-import { getPublishedPosts } from '../lib/blog';
-
 export interface Props {
   title: string;
   description: string;
@@ -88,65 +86,12 @@ const fullTitle =
     : `${title} | ${brandSuffix}`;
 
 const siteRoot = 'https://www.megamomo.co.kr';
-const allBlogSlugs = new Set((await getPublishedPosts()).map((p) => p.slug));
-
-let koUrl: string | null = `${siteRoot}${Astro.url.pathname}`;
-let enUrl: string | null = `${siteRoot}/en`;
-
-if (currentPath.startsWith('/blog/')) {
-  const slug = currentPath.replace('/blog/', '');
-  if (isEn) {
-    enUrl = `${siteRoot}/blog/${slug}`;
-    const candidateKoSlug = slug.startsWith('en-') ? slug.slice(3) : '';
-    koUrl = candidateKoSlug && allBlogSlugs.has(candidateKoSlug) ? `${siteRoot}/blog/${candidateKoSlug}` : null;
-  } else {
-    koUrl = `${siteRoot}/blog/${slug}`;
-    const candidateEnSlug = `en-${slug}`;
-    enUrl = allBlogSlugs.has(candidateEnSlug) ? `${siteRoot}/blog/${candidateEnSlug}` : null;
-  }
-} else if (isEn) {
-  enUrl = `${siteRoot}${Astro.url.pathname}`;
-  if (currentPath === '/en') {
-    koUrl = `${siteRoot}/`;
-  } else if (currentPath === '/en/category/expats') {
-    koUrl = null;
-  } else if (currentPath.startsWith('/en/category/')) {
-    koUrl = `${siteRoot}${currentPath.replace('/en/category/', '/category/')}`;
-  } else if (currentPath.startsWith('/en/')) {
-    koUrl = `${siteRoot}${currentPath.replace('/en/', '/')}`;
-  } else {
-    koUrl = `${siteRoot}/`;
-  }
-} else {
-  koUrl = `${siteRoot}${Astro.url.pathname}`;
-  if (currentPath === '/') {
-    enUrl = `${siteRoot}/en`;
-  } else if (currentPath.startsWith('/category/')) {
-    enUrl = `${siteRoot}${currentPath.replace('/category/', '/en/category/')}`;
-  } else if (
-    currentPath.startsWith('/about') ||
-    currentPath.startsWith('/privacy') ||
-    currentPath.startsWith('/terms') ||
-    currentPath.startsWith('/disclaimer') ||
-    currentPath.startsWith('/contact') ||
-    currentPath.startsWith('/editorial-guidelines') ||
-    currentPath.startsWith('/tools') ||
-    currentPath.startsWith('/etf') ||
-    currentPath.startsWith('/ladder') ||
-    currentPath.startsWith('/battle') ||
-    currentPath.startsWith('/calendar') ||
-    currentPath.startsWith('/qna')
-  ) {
-    enUrl = `${siteRoot}/en${currentPath}`;
-  } else {
-    enUrl = null;
-  }
-}
-const xDefaultUrl = koUrl || enUrl || siteRoot;
+const koUrl = canonicalURL.toString();
 
 // Schema.org Structured Data
 const fullImageUrl = new URL(resolvedImage, canonicalURL).toString();
-const jsonLd = articleDate
+const modifiedDate = updatedDate ?? articleDate;
+const jsonLd = modifiedDate
   ? {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -163,8 +108,8 @@ const jsonLd = articleDate
         },
         publishingPrinciples: isEn ? `${siteRoot}/en/editorial-guidelines` : `${siteRoot}/editorial-guidelines`,
       },
-      datePublished: articleDate.toISOString(),
-      dateModified: (updatedDate || articleDate).toISOString(),
+      datePublished: articleDate?.toISOString(),
+      dateModified: modifiedDate.toISOString(),
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': canonicalURL.toString(),
@@ -211,7 +156,7 @@ const jsonLd = articleDate
 />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content={articleDate ? 'article' : 'website'} />
+<meta property="og:type" content={modifiedDate ? 'article' : 'website'} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

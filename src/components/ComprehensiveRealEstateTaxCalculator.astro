@@ -3,34 +3,46 @@ interface Props {
   isEn?: boolean;
 }
 const { isEn = false } = Astro.props;
+const jointDeduction = isEn ? 'KRW 900M each' : '인당 9억 원';
+const generalDeduction = isEn ? 'KRW 900M' : '9억 원';
 ---
 
 <section id="housing-tax" class="housing-tax" data-lang={isEn ? 'en' : 'ko'}>
-  <h3>{isEn ? '2026 housing tax before credits' : '2026 주택분 종부세 모의계산'}</h3>
+  <h3>{isEn ? 'Housing tax before credits (2026 only)' : '주택분 종합부동산세 계산기 (2026년 전용)'}</h3>
   <p>{isEn
     ? 'Enter the official assessed value in units of KRW 10,000. Use the entire home for couples or the individual’s taxable holdings for multiple homes.'
     : '공시가격을 만 원 단위로 입력하세요. 공동명의는 집 전체 가격을, 여러 채라면 본인의 과세 대상 지분 합계액을 사용합니다.'}</p>
+  <p><strong>{isEn
+    ? 'This calculator is for 2026 only. The 2027 deductions and rates differ.'
+    : '이 계산기는 2026년 종합부동산세 전용입니다. 2027년 종합부동산세는 공제액과 세율이 달라 이 계산기로 계산할 수 없습니다.'}</strong></p>
   <label>
-    {isEn ? 'Official value (KRW 10,000)' : '공시가격 합계 (만 원)'}
+    {isEn ? 'Official value (KRW 10,000) · 2026 only' : '공시가격 합계 (만 원) · 2026년 전용'}
     <input name="price" type="number" min="0" max="100000000" required value="160000" />
   </label>
   <label>
     {isEn ? 'Ownership' : '과세 방식'}
-    <select name="mode">
-      <option value="joint">{isEn ? 'Joint spouses, KRW 900M each' : '공동명의 각자 과세 · 인당 9억 원'}</option>
-      <option value="single">{isEn ? 'Qualifying single home or spousal election, KRW 1.2B' : '1세대 1주택 또는 공동명의 특례 · 12억 원'}</option>
-      <option value="general">{isEn ? 'Other individuals, up to 2 homes, KRW 900M' : '일반 개인 2주택 이하 · 9억 원'}</option>
-      <option value="three">{isEn ? '3 or more homes, KRW 900M' : '개인 3주택 이상 · 9억 원'}</option>
+    <select name="mode" aria-describedby="housing-tax-deduction">
+      <option value="joint" data-deduction={jointDeduction}>{isEn ? 'Joint spouses' : '공동명의 각자 과세'}</option>
+      <option value="single" data-deduction={isEn ? 'KRW 1.2B' : '12억 원'}>{isEn ? 'Qualifying single home or spousal election' : '1세대 1주택 또는 공동명의 특례'}</option>
+      <option value="general" data-deduction={generalDeduction}>{isEn ? 'Other individuals, up to 2 homes' : '일반 개인 2주택 이하'}</option>
+      <option value="three" data-deduction={generalDeduction}>{isEn ? '3 or more homes' : '개인 3주택 이상'}</option>
     </select>
   </label>
+  <div id="housing-tax-deduction" aria-live="polite" aria-atomic="true">
+    {isEn ? 'Basic deduction' : '기본공제'} <span>{jointDeduction}</span>
+  </div>
   <label>
     {isEn ? 'First spouse’s share (%)' : '첫 번째 배우자의 지분율 (%)'}
     <input name="share" type="number" min="0.01" max="99.99" step="0.01" required value="80" />
   </label>
+  <strong>{isEn ? 'Result · 2026 only' : '계산 결과 · 2026년 전용'}</strong>
   <output aria-live="polite"></output>
-  <p>{isEn
-    ? 'Uses 60% of the excess and progressive rates. Excludes property tax offsets, age and holding credits, tax caps and rural surtax.'
-    : '공제 후 금액에 60%를 곱해 과세표준을 구하고 누진세율을 적용합니다. 재산세액·연령·보유기간 공제와 세부담상한, 농어촌특별세를 반영하기 전의 금액입니다.'}</p>
+  <details>
+    <summary>{isEn ? 'Calculation method' : '계산 기준'}</summary>
+    <p>{isEn
+      ? 'Uses 60% of the excess and progressive rates. Excludes property tax offsets, age and holding credits, tax caps and rural surtax.'
+      : '공제 후 금액에 60%를 곱해 과세표준을 구하고 누진세율을 적용합니다. 이 계산기는 2026년 종부세 전용입니다. 2027년 종부세는 공제액과 세율이 달라 이 계산기로 계산할 수 없습니다.'}</p>
+  </details>
 </section>
 
 <script>
@@ -39,11 +51,14 @@ const { isEn = false } = Astro.props;
     const en = card.dataset.lang === 'en';
     const price = card.querySelector<HTMLInputElement>('[name=price]')!;
     const mode = card.querySelector('select')!;
+    const deduction = card.querySelector('#housing-tax-deduction span')!;
     const share = card.querySelector<HTMLInputElement>('[name=share]')!;
     const output = card.querySelector('output')!;
     const won = (value: number) => value.toLocaleString('ko-KR') + (en ? ' KRW' : '원');
     function update() {
       const joint = mode.value === 'joint';
+      const amount = mode.selectedOptions[0].dataset.deduction!;
+      if (deduction.textContent !== amount) deduction.textContent = amount;
       share.closest('label')!.hidden = !joint;
       if (!price.validity.valid || (joint && !share.validity.valid)) {
         output.textContent = en ? 'Check the value and ownership share.' : '공시가격과 지분율을 확인하세요.';
@@ -62,7 +77,7 @@ const { isEn = false } = Astro.props;
 </script>
 
 <style>
-  .housing-tax { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--primary); border-radius: var(--radius-lg); }
+  .housing-tax { scroll-margin-top: 7rem; margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--primary); border-radius: var(--radius-lg); }
   .housing-tax h3 { margin-top: 0; }
   .housing-tax p { font-size: 0.9rem; color: var(--text-muted); }
   .housing-tax label { font-weight: 600; }
@@ -77,5 +92,8 @@ const { isEn = false } = Astro.props;
     color: var(--text-main);
     font: inherit;
   }
+  .housing-tax select, #housing-tax-deduction { font-family: 'Pretendard', system-ui, sans-serif; }
+  .housing-tax select { padding-inline: 6px; margin-bottom: 0.4rem; }
+  #housing-tax-deduction { margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; }
   .housing-tax output { white-space: pre-line; color: var(--primary); font-weight: 700; }
 </style>
