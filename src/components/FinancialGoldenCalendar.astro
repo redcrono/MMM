@@ -13,7 +13,6 @@ const guides = await getPublishedGuides({
   taxReform: '/blog/2026-tax-reform-dividend-isa',
   baseRate: '/blog/2026-jackson-hole-bok-interest-rate-dilemma',
   realEstate: '/blog/2026-comprehensive-real-estate-tax-deduction-joint-ownership-guide',
-  insurance: '/blog/health-insurance-ceiling-refund-2026',
   stockTax: '/blog/overseas-stock-capital-gains-tax',
   pension: '/blog/2026-irp-pension-savings-9m-year-end-checklist',
 });
@@ -32,12 +31,12 @@ const guides = await getPublishedGuides({
       <span>{isEn ? '2026 Korea Financial & Tax Golden Calendar' : '2026 세무·정부지원금 골든 캘린더'}</span>
     </div>
     <h2 class="widget-title">
-      {isEn ? 'Never Miss a Statutory Deadline: 2026 Financial D-Day Tracker' : '하루만 놓쳐도 수백만 원 손해: 실시간 D-Day 캘린더'}
+      {isEn ? '2026 calendar archive' : '2026년 일정 보관 자료'}
     </h2>
     <p class="widget-subtitle">
-      {isEn 
-        ? 'Live D-Day countdowns for tax filing cut-offs, policy subsidies, dividend tax exclusions, and BOK interest rate decisions.' 
-        : '종합소득세, 종부세 특례, 해외주식 결제일 점검, 한은 금통위 등 놓치면 안 되는 2026 핵심 금융 일정을 실시간 카운트다운합니다.'}
+      {isEn
+        ? 'For reference only. The dates and calculations apply to 2026 and do not cover 2027.'
+        : '2026년 자료 보관용입니다. 아래 일정과 계산 기준은 2027년에 적용되지 않습니다.'}
     </p>
   </div>
 
@@ -49,11 +48,6 @@ const guides = await getPublishedGuides({
     <button type="button" class="filter-tab" data-filter="market">{isEn ? 'BOK & Economy' : '금리·투자 이벤트'}</button>
   </div>
 
-  <!-- Real-Time Countdown Hero Card -->
-  <div class="urgent-deadline-card" id="urgent-card-container">
-    <!-- Rendered by JS -->
-  </div>
-
   <!-- 12-Month Interactive Grid Timeline -->
   <div class="calendar-timeline-grid" id="timeline-container">
     <!-- Dynamic Month Cards Injected by JS -->
@@ -61,6 +55,7 @@ const guides = await getPublishedGuides({
 </div>
 
 <script>
+  const en = document.documentElement.lang === 'en';
   const guides: Record<string, string | undefined> = JSON.parse(
     document.getElementById('financial-calendar-container')?.dataset.guides ?? '{}'
   );
@@ -182,7 +177,6 @@ const guides = await getPublishedGuides({
       badgeEn: 'Health Insurance',
       descKo: '피부양자 요건 검토 시 소득과 재산 기준을 함께 확인하세요.',
       descEn: 'Review passive income thresholds to prevent health insurance dependent disqualification',
-      link: guides.insurance
     },
     {
       month: 12,
@@ -214,76 +208,31 @@ const guides = await getPublishedGuides({
 
   let currentFilter = 'all';
 
-  function getDDay(targetYear: number, targetMonth: number, targetDay: number): { text: string; isPast: boolean; days: number } {
-    const today = new Date();
-    // Normalize to midnight
-    const nowMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const targetDate = new Date(targetYear, targetMonth - 1, targetDay);
-
-    const diffTime = targetDate.getTime() - nowMidnight.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 0) return { text: 'D-Day', isPast: false, days: 0 };
-    if (diffDays > 0) return { text: `D-${diffDays}`, isPast: false, days: diffDays };
-    return { text: `종료 (D+${Math.abs(diffDays)})`, isPast: true, days: diffDays };
-  }
-
   function updateCalendarUI() {
     const filteredEvents = EVENTS_2026.filter(ev => currentFilter === 'all' || ev.type === currentFilter);
-
-    // Find closest upcoming event
-    const upcomingEvents = EVENTS_2026
-      .map(ev => ({ ev, dday: getDDay(ev.year, ev.month, ev.day) }))
-      .filter(item => !item.dday.isPast)
-      .sort((a, b) => a.dday.days - b.dday.days);
-
-    const urgentCard = document.getElementById('urgent-card-container');
-    if (urgentCard && upcomingEvents.length > 0) {
-      const next = upcomingEvents[0];
-      urgentCard.innerHTML = `
-        <div class="urgent-inner">
-          <div class="urgent-left">
-            <span class="urgent-tag">🚨 가장 가까운 금융 D-Day</span>
-            <h3 class="urgent-title">${next.ev.titleKo} (${next.ev.month}월 ${next.ev.day}일)</h3>
-            <p class="urgent-desc">${next.ev.descKo}</p>
-          </div>
-          <div class="urgent-right">
-            <div class="dday-hero-badge">${next.dday.text}</div>
-            ${next.ev.link ? `
-              <a href="${next.ev.link}" class="btn btn-primary urgent-btn">
-                <span>대응 가이드 보기</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }
 
     // Render 12-Month Timeline Grid
     const timeline = document.getElementById('timeline-container');
     if (timeline) {
       timeline.innerHTML = filteredEvents.map(ev => {
-        const dday = getDDay(ev.year, ev.month, ev.day);
         const badgeColorClass = ev.type === 'tax' ? 'type-tax' : ev.type === 'subsidy' ? 'type-subsidy' : 'type-market';
 
         return `
-          <div class="timeline-event-card ${dday.isPast ? 'event-past' : ''}">
+          <div class="timeline-event-card">
             <div class="te-top">
-              <span class="te-month-badge">${ev.month}월 ${ev.day}일</span>
-              <span class="te-dday-badge ${dday.isPast ? 'dday-past' : 'dday-active'}">${dday.text}</span>
+              <span class="te-month-badge">${en ? `${ev.year}-${ev.month}-${ev.day}` : `${ev.year}년 ${ev.month}월 ${ev.day}일`}</span>
             </div>
             
             <div class="te-header">
-              <span class="te-type-tag ${badgeColorClass}">${ev.badgeKo}</span>
-              <h4 class="te-title">${ev.titleKo}</h4>
+              <span class="te-type-tag ${badgeColorClass}">${en ? ev.badgeEn : ev.badgeKo}</span>
+              <h4 class="te-title">${en ? ev.titleEn : ev.titleKo}</h4>
             </div>
 
-            <p class="te-desc">${ev.descKo}</p>
+            <p class="te-desc">${en ? ev.descEn : ev.descKo}</p>
 
             ${ev.link ? `
               <a href="${ev.link}" class="te-link">
-                <span>상세 실무 가이드</span>
+                <span>${en ? 'Guide in Korean' : '상세 실무 가이드'}</span>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </a>
             ` : ''}
@@ -378,78 +327,10 @@ const guides = await getPublishedGuides({
     border-color: var(--primary);
   }
 
-  /* Urgent Hero Card */
-  .urgent-deadline-card {
-    margin-bottom: 2rem;
-  }
-  :global(.urgent-inner) {
-    background: linear-gradient(135deg, #eff6ff, #dbeafe);
-    border: 2px solid var(--primary);
-    border-radius: var(--radius-md);
-    padding: 1.5rem 1.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.12);
-  }
-  [data-theme="dark"] :global(.urgent-inner) {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(30, 58, 138, 0.3));
-    border-color: #3b82f6;
-  }
-  :global(.urgent-tag) {
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: #b91c1c;
-    background: #fee2e2;
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radius-full);
-    display: inline-block;
-    margin-bottom: 0.4rem;
-  }
-  :global(.urgent-title) {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--text-main);
-    margin: 0 0 0.35rem 0;
-  }
-  :global(.urgent-desc) {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    margin: 0;
-    max-width: 550px;
-    line-height: 1.5;
-  }
-  :global(.urgent-right) {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  :global(.dday-hero-badge) {
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: #ffffff;
-    background: var(--primary);
-    padding: 0.4rem 1rem;
-    border-radius: var(--radius-md);
-    letter-spacing: -0.02em;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
-  }
-  :global(.urgent-btn) {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.65rem 1.1rem;
-    font-size: 0.85rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
   /* Timeline Grid */
   .calendar-timeline-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
     gap: 1.25rem;
   }
 
@@ -467,10 +348,6 @@ const guides = await getPublishedGuides({
     transform: translateY(-2px);
     border-color: var(--primary);
   }
-  :global(.timeline-event-card.event-past) {
-    opacity: 0.65;
-  }
-
   :global(.te-top) {
     display: flex;
     align-items: center;
@@ -482,21 +359,6 @@ const guides = await getPublishedGuides({
     font-weight: 800;
     color: var(--text-main);
   }
-  :global(.te-dday-badge) {
-    font-size: 0.8rem;
-    font-weight: 800;
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius-full);
-  }
-  :global(.te-dday-badge.dday-active) {
-    background: #dbeafe;
-    color: #1d4ed8;
-  }
-  :global(.te-dday-badge.dday-past) {
-    background: var(--bg-muted);
-    color: var(--text-light);
-  }
-
   :global(.te-header) {
     margin-bottom: 0.5rem;
   }

@@ -1,75 +1,18 @@
 ---
-import { getPublishedPosts } from '../lib/blog';
+import { categories, getPublishedPosts } from '../lib/blog';
+import PostCardDate from '../components/PostCardDate.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const allPosts = await getPublishedPosts();
 const koPosts = allPosts.filter(
   (p) => !p.slug.startsWith('en-') && !p.slug.startsWith('korea-') && !p.slug.startsWith('open-') && !p.slug.startsWith('best-korea-')
 );
-const sortedPosts = koPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const recentPosts = sortedPosts.slice(0, 24);
-
-const categories = [
-  {
-    slug: 'economy',
-    name: '경제 트렌드·이슈',
-    desc: '한국은행 기준금리, 수도권 스트레스 DSR, 잭슨홀 거시경제 분석',
-    color: '#be185d',
-    bg: '#fdf2f8',
-    iconPath: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',
-    count: koPosts.filter((p) => p.data.category === 'economy').length,
-  },
-  {
-    slug: 'tax',
-    name: '절세·세무 실무',
-    desc: '연말정산, 종합소득세, 양도·증여세, 공동명의 종부세',
-    color: 'var(--primary)',
-    bg: 'var(--primary-light)',
-    iconPath: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8',
-    count: koPosts.filter((p) => p.data.category === 'tax').length,
-  },
-  {
-    slug: 'stocks',
-    name: '주식·ETF 투자',
-    desc: 'S&P500·나스닥100 복리 투자, 미국 고배당 ETF(SCHD/JEPI), 해외주식 양도세',
-    color: '#2563eb',
-    bg: '#eff6ff',
-    iconPath: 'M3 3v18h18 M18 9l-5 5-4-4-6 6',
-    count: koPosts.filter((p) => p.data.category === 'stocks').length,
-  },
-  {
-    slug: 'wealth',
-    name: '자산관리·ISA',
-    desc: '중개형 ISA, IRP, 연금저축펀드, 개인투자용 국채, 고금리 파킹통장',
-    color: 'var(--accent-purple)',
-    bg: 'var(--accent-purple-light)',
-    iconPath: 'M23 6l-9.5 9.5-5-5L1 18 M17 6h6v6',
-    count: koPosts.filter((p) => p.data.category === 'wealth').length,
-  },
-  {
-    slug: 'subsidy',
-    name: '정부지원금·정책',
-    desc: '2026 청년도약계좌, 월세지원, 신생아특례 주담대, 내일배움카드',
-    color: 'var(--accent-amber)',
-    bg: 'var(--accent-amber-light)',
-    iconPath: 'M3 21h18 M6 18V11 M10 18V11 M14 18V11 M18 18V11 M12 2l8 5H4z',
-    count: koPosts.filter((p) => p.data.category === 'subsidy').length,
-  },
-  {
-    slug: 'credit',
-    name: '대출·신용관리',
-    desc: '신용점수 900점 올리기, 금리인하요구권, 마이너스통장 DSR 산정법',
-    color: 'var(--secondary)',
-    bg: 'var(--secondary-light)',
-    iconPath: 'M1 4h22v16H1z M1 10h22',
-    count: koPosts.filter((p) => p.data.category === 'credit').length,
-  },
-];
+const recentPosts = koPosts.slice(0, 24);
 ---
 
 <BaseLayout
-  title="메가머니모멘텀(MegaMoneyMomentum) | 2026 대한민국 금융·세무·정책 나침반"
-  description="국세청, 기획재정부, 금융감독원 공공데이터 기반 팩트체크 금융 미디어. 연말정산 절세, 중개형 ISA 비과세 혜택, 2026 정부지원금 신청 자격 총정리."
+  title="메가머니모멘텀(MegaMoneyMomentum) | 대한민국 금융·세무·정책 나침반"
+  description="연말정산, 절세계좌와 연금, 주택대출과 전세보증을 국세청·재정경제부·금융감독원 자료와 법령을 바탕으로 설명합니다."
 >
   <!-- Hero Section -->
   <section class="container hero-section">
@@ -79,18 +22,18 @@ const categories = [
         <path d="M10 22h4"></path>
         <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
       </svg>
-      <span>2026 최신 세법 및 금융 정책 완벽 반영</span>
+      <span>세금·연말정산 · 절세계좌·연금 · 집·대출·전세</span>
     </div>
     <h1 class="hero-title">
       어려운 금융·세무·정책 정보,<br />
       <span class="text-gradient">팩트와 데이터</span>로 가장 명쾌하게.
     </h1>
     <p class="hero-desc">
-      국세청, 금융감독원 공식 고시를 직접 검증하여 광고성 정보 없이 실질적으로 내 돈을 지키고 불리는 절세 및 지원금 가이드를 제공합니다.
+      연말정산부터 주택 대출까지, 공식 자료와 계산 예시로 내 상황에 맞는 조건을 확인해 보세요.
     </p>
   </section>
 
-  <!-- Section 1: 6 Core Categories (3x2 Grid) -->
+  <!-- Section 1: Categories -->
   <section class="container" style="margin-bottom: 3.5rem;">
     <div class="section-header">
       <div>
@@ -105,7 +48,7 @@ const categories = [
         </h2>
         <p class="section-subtitle">원하시는 금융 카테고리를 선택하여 심층 분석 리포트를 확인하세요.</p>
       </div>
-      <span class="section-tag">6대 전문 섹터</span>
+      <span class="section-tag">3개 카테고리</span>
     </div>
 
     <div class="card-grid grid-3x2">
@@ -118,7 +61,7 @@ const categories = [
                   <path d={c.iconPath} />
                 </svg>
               </div>
-              <span class="card-meta-badge">{c.count}편 수록</span>
+              <span class="card-meta-badge">{koPosts.filter(post => post.data.category === c.slug).length}편 수록</span>
             </div>
             <h3 class="card-title">{c.name}</h3>
             <p class="card-desc">{c.desc}</p>
@@ -159,17 +102,14 @@ const categories = [
                 <span class={`badge-category badge-${post.data.category}`}>
                   {post.data.categoryName}
                 </span>
-                <span>•</span>
-                <time datetime={post.data.pubDate.toISOString()}>
-                  {new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: 'short', day: 'numeric' }).format(post.data.pubDate)}
-                </time>
+                <PostCardDate pubDate={post.data.pubDate} locale="ko-KR" />
               </div>
               <h3 class="blog-card-title">
                 <a href={`/blog/${post.slug}`} style="color: inherit;">
                   {post.data.title}
                 </a>
               </h3>
-              <p class="blog-card-desc">{post.data.description}</p>
+              <p class="blog-card-desc">{post.data.cardDescription ?? post.data.description}</p>
               <div class="blog-card-footer">
                 <a href={`/blog/${post.slug}`} style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--primary);">
                   상세 가이드 읽기 

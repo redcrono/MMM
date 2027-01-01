@@ -1,0 +1,67 @@
+---
+import { getPublishedPosts } from '../../../lib/blog';
+import PostCardDate from '../../../components/PostCardDate.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getPublishedPosts()).filter(post => post.data.category === 'expats');
+  if (!posts.length) return [];
+  const categoryInfo = { name: 'Travel in Korea', desc: 'Transit fares, travel passes and payment cards for visitors.' };
+  return [{ params: { category: 'expats' }, props: { categoryInfo, posts } }];
+}
+
+const { categoryInfo, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`${categoryInfo.name} | MegaMoneyMomentum (MMM)`}
+  description={categoryInfo.desc}
+>
+  <div class="container" style="padding: 2.5rem 0 4rem 0;">
+    <!-- Category Hero Header -->
+    <header style="margin-bottom: 2.5rem; text-align: center; border-bottom: 2px solid var(--border-color); padding-bottom: 2rem;">
+      <div style="display: inline-block; background: var(--primary-light); color: var(--primary); padding: 0.35rem 0.85rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 700; margin-bottom: 0.75rem;">
+        Category Archive
+      </div>
+      <h1 style="font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem;">
+        {categoryInfo.name}
+      </h1>
+      <p style="font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+        {categoryInfo.desc}
+      </p>
+      <div style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">
+        Guides available · {posts.length}
+      </div>
+    </header>
+
+    <!-- Post Grid -->
+    <div class="blog-grid">
+      {posts.map((post) => (
+        <article class="blog-card">
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class={`badge-category badge-${post.data.category}`}>
+                {post.data.categoryName}
+              </span>
+              <PostCardDate pubDate={post.data.pubDate} locale="en-US" />
+            </div>
+            <h2 class="blog-card-title">
+              <a href={`/blog/${post.slug}`} style="color: inherit;">
+                {post.data.title}
+              </a>
+            </h2>
+            <p class="blog-card-desc">{post.data.cardDescription ?? post.data.description}</p>
+            <div class="blog-card-footer">
+              <a href={`/blog/${post.slug}`} style="display: inline-flex; align-items: center; gap: 0.35rem; color: var(--primary);">
+                Read Full Guide <span>→</span>
+              </a>
+              <span style="font-size: 0.8rem; color: var(--text-light);">
+                ⏱️ {post.data.readingTime}
+              </span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import EditorialDisclosure from '../../components/EditorialDisclosure.astro';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Editorial Standards & Fact-Checking Policy | MegaMoneyMomentum (MMM)"
+  description="Our editorial guidelines, official public data verification process, correction policies, and financial independence standards."
+  lang="en"
+>
+  <div class="container-article">
+    <header class="article-header">
+      <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem;">
+        Editorial Standards
+      </div>
+      <h1 class="article-title">Editorial Standards & Fact-Checking Guidelines</h1>
+
+    </header>
+
+    <div class="article-content">
+      <EditorialDisclosure isEn />
+      <h2>Reading dates and examples</h2>
+      <p>Check the tax year and effective date in the cited material. Proposed changes may differ from enacted rules. Calculator results use the assumptions shown and cannot establish your final tax liability.</p>
+      <h2>Editorial Independence & Conflict of Interest Disclosure</h2>
+      <p>
+        MegaMoneyMomentum maintains strict independence. We do not accept undisclosed payments, sponsored bias, or kickbacks from financial institutions, brokerages, or fintech platforms.
+      </p>
+      <ul>
+        <li>If an article ever features a sponsored resource or affiliate link, it will be labeled prominently and unambiguously.</li>
+        <li>Product evaluations are balanced, highlighting drawbacks, counterparty risks, and tax consequences alongside prospective benefits.</li>
+      </ul>
+
+
+    </div>
+  </div>
+</BaseLayout>

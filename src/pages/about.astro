@@ -1,4 +1,6 @@
 ---
+import EditorialDisclosure from '../components/EditorialDisclosure.astro';
+import { categories } from '../lib/blog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -18,6 +20,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </header>
 
     <div class="article-content">
+      <EditorialDisclosure />
       <h2>자료와 계산 예시를 읽는 방법</h2>
       <p>
         제도의 적용 시점은 글의 발행일과 다를 수 있습니다. 본문에 표시한 과세연도와 공고일을 확인하고, 신청 전에는 해당 기관의 최신 안내에서 자격 요건과 접수 기간을 확인하세요.
@@ -35,22 +38,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>절세 & 세무 실무</strong></td>
-            <td>연말정산 소득/세액공제, 종합소득세 절세법, 상속·증여세 면제 한도, 비과세 계좌 활용법</td>
-          </tr>
-          <tr>
-            <td><strong>자산관리 & 절세계좌</strong></td>
-            <td>중개형 ISA 계좌, IRP, 연금저축펀드, 파킹통장 및 배당 ETF 세제 혜택 분석</td>
-          </tr>
-          <tr>
-            <td><strong>정부지원금 & 복지정책</strong></td>
-            <td>청년 맞춤형 금융 정책(도약계좌, 월세지원), 디딤돌/버팀목 주택대출, 근로장려금 신청 가이드</td>
-          </tr>
-          <tr>
-            <td><strong>신용 & 대출 최적화</strong></td>
-            <td>신용점수 관리, 대환대출 플랫폼 비교, 대출 상환 스케줄 계산</td>
-          </tr>
+          {categories.map(({ name, desc }) => (
+            <tr>
+              <td><strong>{name}</strong></td>
+              <td>{desc}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
 
@@ -60,9 +53,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <ul>
         <li><strong>편집 가이드라인:</strong> <a href="/editorial-guidelines" style="color: var(--primary); font-weight: 700;">편집 원칙 및 팩트체크 기준 전문 보기 →</a></li>
-        <li><strong>대표 이메일:</strong> contact@megamomo.co.kr</li>
-        <li><strong>오류 제보:</strong> editor@megamomo.co.kr</li>
-        <li><strong>공식 웹사이트:</strong> https://www.megamomo.co.kr</li>
         <li><strong>온라인 문의:</strong> <a href="/contact" style="color: var(--primary); font-weight: 600;">문의하기 페이지 바로가기 →</a></li>
       </ul>
     </div>

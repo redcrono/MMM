@@ -1,4 +1,5 @@
 ---
+import { categories } from '../lib/blog';
 const currentYear = new Date().getFullYear();
 const currentPath = Astro.url.pathname;
 const isEn =
@@ -40,28 +41,22 @@ const isEn =
         <ul class="footer-links">
           {isEn ? (
             <>
-              <li><a href="/en/category/economy">Market & Economy Trends</a></li>
-              <li><a href="/en/category/tax">Tax & Expat Settlement</a></li>
-              <li><a href="/en/category/wealth">Wealth & Investment</a></li>
-              <li><a href="/en/category/subsidy">Living & Subsidies</a></li>
-              <li><a href="/en/category/credit">Banking & Credit</a></li>
+              <li><a href="/en/tools">Financial calculators</a></li>
+              <li><a href="/en/qna">Questions and answers</a></li>
             </>
           ) : (
             <>
-              <li><a href="/category/economy">경제 트렌드·이슈</a></li>
-              <li><a href="/category/tax">절세·세무 실무</a></li>
-              <li><a href="/category/stocks">주식·ETF 투자</a></li>
-              <li><a href="/category/wealth">자산관리·ISA</a></li>
-              <li><a href="/category/subsidy">정부지원금·정책</a></li>
-              <li><a href="/category/credit">대출·신용관리</a></li>
+              {categories.map(({ slug, name }) => <li><a href={`/category/${slug}`}>{name}</a></li>)}
+              <li><a href="/tools">금융 계산기</a></li>
+              <li><a href="/qna">자주 묻는 질문</a></li>
             </>
           )}
         </ul>
       </div>
 
-      <!-- Legal & Trust Pages (AdSense Essential) -->
+      <!-- Site information Pages (AdSense Essential) -->
       <div class="footer-col">
-        <h5>{isEn ? "Legal & Trust" : "법적 고지 및 신뢰도"}</h5>
+        <h5>{isEn ? "Site information" : "사이트 안내"}</h5>
         <ul class="footer-links">
           {isEn ? (
             <>
@@ -89,11 +84,11 @@ const isEn =
       <div class="footer-col">
         <h5>{isEn ? "Official Portals" : "공식 포털 바로가기"}</h5>
         <ul class="footer-links">
-          <li><a href="https://www.nts.go.kr/english" target="_blank" rel="noopener noreferrer">{isEn ? "NTS English Portal ↗" : "국세청 홈택스 ↗"}</a></li>
+          <li><a href={isEn ? "https://www.nts.go.kr/english/main.do" : "https://www.hometax.go.kr/"} target="_blank" rel="noopener noreferrer">{isEn ? "NTS English Portal ↗" : "국세청 홈택스 ↗"}</a></li>
           <li><a href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">{isEn ? "Korea Gov24 Portal ↗" : "정부24 ↗"}</a></li>
           <li><a href="https://fine.fss.or.kr" target="_blank" rel="noopener noreferrer">{isEn ? "FSS Fine Portal ↗" : "금융소비자 파인 ↗"}</a></li>
           <li><a href={isEn ? "/en/contact" : "/contact"}>{isEn ? "Partnership & Inquiries" : "제휴 및 문의하기"}</a></li>
-          <li><a href="/rss.xml">{isEn ? "Subscribe via RSS" : "RSS 피드 구독"}</a></li>
+          <li><a href="/rss.xml">{isEn ? "RSS (Korean)" : "RSS 피드 구독"}</a></li>
         </ul>
       </div>
     </div>

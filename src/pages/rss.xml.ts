@@ -13,14 +13,13 @@ export const GET: APIRoute = async (context) => {
       !post.slug.includes('-expats') &&
       !post.slug.includes('-foreigners')
   );
-  const sortedPosts = koPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({
     title: '메가머니모멘텀(MegaMoneyMomentum) | 금융·세무·정책 나침반',
-    description: '국세청, 기획재정부, 금융감독원 공공데이터 기반 팩트체크 금융 리서치 미디어',
+    description: '연말정산, 절세계좌와 연금, 주택대출과 전세보증을 국세청·재정경제부·금융감독원 자료와 법령을 바탕으로 설명합니다.',
     site: context.site?.toString() || 'https://www.megamomo.co.kr',
     trailingSlash: false,
-    items: sortedPosts.map((post) => ({
+    items: koPosts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
       description: post.data.description,
